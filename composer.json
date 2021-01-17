@@ -1,0 +1,15 @@
+{
+    "name": "Chores",
+    "description": "Chores",
+    "type": "project",
+    "license": "AGPL",
+    "authors": [
+        {
+            "name": "Johann Rudloff"
+        }
+    ],
+    "require": {},
+    "require-dev": {
+        "phpunit/phpunit": "^5.4"
+    }
+}

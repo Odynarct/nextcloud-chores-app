@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<info xmlns:xsi= "http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+    <id>chores</id>
+    <name>Chores</name>
+    <summary>Chores</summary>
+    <description><![CDATA[Chores]]></description>
+    <version>0.0.1</version>
+    <licence>agpl</licence>
+    <author mail="johann+ncdev@sinyax.net" >Johann Rudloff</author>
+    <namespace>Chores</namespace>
+    <category>organization</category>
+    <bugs>https://todo.sr.ht/~cypheon/nc-chores</bugs>
+    <dependencies>
+        <nextcloud min-version="15" max-version="15"/>
+    </dependencies>
+    <navigations>
+        <navigation>
+            <name>Chores</name>
+            <route>chores.page.index</route>
+        </navigation>
+    </navigations>
+</info>

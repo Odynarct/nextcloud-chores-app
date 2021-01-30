@@ -30,7 +30,10 @@ class WorkMapper extends QBMapper {
        ->from($this->tableName, 'c')
        ->where(
          $qb->expr()->eq('team_id', $qb->createNamedParameter($teamId))
-       );
+       )
+       ->orderBy('submit_timestamp', 'DESC')
+       ->setMaxResults(1000)
+     ;
 
     return $this->findEntities($qb);
   }

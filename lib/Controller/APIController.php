@@ -131,7 +131,7 @@ class APIController extends Controller {
     $ok = [];
     $error = [];
 
-    $now = new DateTimeImmutable("now");
+    $now = new DateTimeImmutable("now", new \DateTimeZone("UTC"));
 
     foreach ($work as $workItem) {
       try {
@@ -145,6 +145,20 @@ class APIController extends Controller {
     return new DataResponse([
       "ok" => $ok,
       "error" => $error,
+    ], Http::STATUS_OK);
+
+  }
+
+  /**
+   * @NoAdminRequired
+   * @NoCSRFRequired
+   */
+  public function getWorklog(string $teamId) {
+    $team = $this->checkAccess($this->userId, $teamId);
+
+    $worklog = $this->worklogService->getWorklog($team->id);
+    return new DataResponse([
+      "worklog" => $worklog,
     ], Http::STATUS_OK);
 
   }

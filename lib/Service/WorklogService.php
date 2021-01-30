@@ -24,6 +24,10 @@ class WorklogService {
     $this->memberMapper = $memberMapper;
   }
 
+  public function getWorklog(int $teamId): array {
+    return $this->workMapper->findAllByTeam($teamId);
+  }
+
   public function submitWorkAndAddPoints(int $teamId, array $workItem,
     DateTimeImmutable $submitTimestamp) {
     if ($this->workMapper->itemExists($workItem["id"])) {

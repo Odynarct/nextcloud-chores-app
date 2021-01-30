@@ -14,7 +14,7 @@ class WorkMapper extends QBMapper {
     $qb = $this->db->getQueryBuilder();
 
     $qb->select('id')
-       ->from('chores_worklog')
+       ->from($this->tableName)
        ->where(
          $qb->expr()->eq('id', $qb->createNamedParameter($id))
        );
@@ -27,7 +27,7 @@ class WorkMapper extends QBMapper {
     $qb = $this->db->getQueryBuilder();
 
     $qb->select('c.*')
-       ->from('chores_worklog', 'c')
+       ->from($this->tableName, 'c')
        ->where(
          $qb->expr()->eq('team_id', $qb->createNamedParameter($teamId))
        );

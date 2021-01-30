@@ -14,7 +14,7 @@ class ChoreMapper extends QBMapper {
     $qb = $this->db->getQueryBuilder();
 
     $qb->select('c.*')
-       ->from('chores_chores', 'c')
+       ->from($this->tableName, 'c')
        ->where(
          $qb->expr()->eq('team_id', $qb->createNamedParameter($teamId))
        )
@@ -30,7 +30,7 @@ class ChoreMapper extends QBMapper {
     $qb = $this->db->getQueryBuilder();
 
     $qb->select('c.*')
-       ->from('chores_chores', 'c')
+       ->from($this->tableName, 'c')
        ->where(
          $qb->expr()->eq('team_id', $qb->createNamedParameter($teamId))
        )
@@ -43,7 +43,7 @@ class ChoreMapper extends QBMapper {
   public function updateDueDate(int $choreId, \DateTimeImmutable $dueDate) {
     $due = $dueDate->format('c');
     $qb = $this->db->getQueryBuilder();
-    $qb->update('chores_chores')
+    $qb->update($this->tableName)
        ->where(
          $qb->expr()->eq('id', $qb->createNamedParameter($choreId))
        )

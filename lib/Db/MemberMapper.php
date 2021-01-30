@@ -14,7 +14,7 @@ class MemberMapper extends QBMapper {
     $qb = $this->db->getQueryBuilder();
 
     $qb->select('m.*')
-       ->from('chores_team_members', 'm')
+       ->from($this->tableName, 'm')
        ->where(
          $qb->expr()->eq('m.team_id', $qb->createNamedParameter($teamId))
        )
@@ -26,7 +26,7 @@ class MemberMapper extends QBMapper {
     $qb = $this->db->getQueryBuilder();
 
     $affectedRows =
-      $qb->update('chores_team_members')
+      $qb->update($this->tableName)
        ->where(
          $qb->expr()->eq('member_user_id', $qb->createNamedParameter($memberUid))
        )
@@ -34,6 +34,7 @@ class MemberMapper extends QBMapper {
          $qb->func()->add('points', $qb->createNamedParameter($points))
        )
        ->execute();
+    assert(is_int($affectedRows));
     if ($affectedRows != 1) {
       throw new \Exception("could not add points to user");
     }

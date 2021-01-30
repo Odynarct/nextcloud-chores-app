@@ -14,7 +14,7 @@ class TeamMapper extends QBMapper {
     $qb = $this->db->getQueryBuilder();
 
     $qb->select('t.*')
-       ->from('chores_teams', 't')
+       ->from($this->tableName, 't')
        ->join('t', 'chores_team_members', 'tm', 't.id = tm.team_id')
        ->where(
          $qb->expr()->eq('member_user_id', $qb->createNamedParameter($userId))

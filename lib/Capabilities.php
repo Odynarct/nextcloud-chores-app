@@ -12,11 +12,9 @@ class Capabilities implements ICapability {
 
   public function __construct(IAppManager $appManager) {
     $this->appManager = $appManager;
-    error_log("capacons");
   }
 
   public function getCapabilities() {
-    error_log("getCapa");
     return [
       'chores' => [
         'version' => $this->appManager->getAppVersion('chores'),

@@ -10,7 +10,7 @@ class WorkMapper extends QBMapper {
     parent::__construct($db, 'chores_worklog', WorklogItem::class);
   }
 
-  public function itemExists(string $id) {
+  public function itemExists(string $id): bool {
     $qb = $this->db->getQueryBuilder();
 
     $qb->select('id')
@@ -23,7 +23,7 @@ class WorkMapper extends QBMapper {
     return (count($result) > 0);
   }
 
-  public function findAll(string $teamId) {
+  public function findAllByTeam(int $teamId): array {
     $qb = $this->db->getQueryBuilder();
 
     $qb->select('c.*')

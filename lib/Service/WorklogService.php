@@ -24,7 +24,8 @@ class WorklogService {
     $this->memberMapper = $memberMapper;
   }
 
-  public function submitWorkAndAddPoints($teamId, $workItem) {
+  public function submitWorkAndAddPoints(int $teamId, array $workItem,
+    DateTimeImmutable $submitTimestamp) {
     if ($this->workMapper->itemExists($workItem["id"])) {
       // nothing to do here
       error_log("skip existing work item: " . $workItem["id"]);
@@ -53,7 +54,8 @@ class WorklogService {
       $this->workMapper->insert(WorklogItem::fromParams([
         "id" => $workItem["id"],
         "teamId" => $teamId,
-        "timestamp" => $workTime,
+        "doneTimestamp" => $workTime,
+        "submitTimestamp" => $submitTimestamp,
         "memberUid" => $workItem["member_uid"],
         "name" => "stubname",
         "points" => $pointsForChore,

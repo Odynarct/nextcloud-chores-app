@@ -93,7 +93,10 @@
         $worklog->addColumn('team_id', 'integer', [
           'notnull' => true,
         ]);
-        $worklog->addColumn('timestamp', 'datetimetz_immutable', [
+        $worklog->addColumn('done_timestamp', 'datetimetz_immutable', [
+          'notnull' => true,
+        ]);
+        $worklog->addColumn('submit_timestamp', 'datetimetz_immutable', [
           'notnull' => true,
         ]);
         $worklog->addColumn('member_uid', 'string', [
@@ -109,7 +112,7 @@
         ]);
         $worklog->setPrimaryKey(['id']);
         $worklog->addForeignKeyConstraint($teams, ['team_id'], ['id'], ['onUpdate' => 'CASCADE']);
-        $worklog->addIndex(['team_id', 'timestamp'], 'chores_worklog_team_ts_idx');
+        $worklog->addIndex(['team_id', 'submit_timestamp'], 'chores_worklog_team_ts_idx');
 
         return $schema;
     }

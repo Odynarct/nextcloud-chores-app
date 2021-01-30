@@ -8,7 +8,8 @@ use OCP\AppFramework\Db\Entity;
 class WorklogItem extends Entity implements JsonSerializable {
 
   protected $teamId;
-  protected $timestamp;
+  protected $doneTimestamp;
+  protected $submitTimestamp;
   protected $memberUid;
   protected $name;
   protected $points;
@@ -16,7 +17,8 @@ class WorklogItem extends Entity implements JsonSerializable {
   public function __construct() {
     $this->addType('id', 'guid');
     $this->addType('teamId', 'integer');
-    $this->addType('timestamp', 'datetimetz_immutable');
+    $this->addType('doneTimestamp', 'datetimetz_immutable');
+    $this->addType('submitTimestamp', 'datetimetz_immutable');
     $this->addType('memberUid', 'string');
     $this->addType('name', 'string');
     $this->addType('points', 'string');
@@ -26,7 +28,8 @@ class WorklogItem extends Entity implements JsonSerializable {
     return [
       'id' => $this->id,
       'member' => $this->memberUid,
-      'timestamp' => $this->timestamp,
+      'done' => $this->doneTimestamp,
+      'submitted' => $this->submitTimestamp,
       'points' => $this->points,
     ];
   }

@@ -9,12 +9,14 @@
  */
 return [
     'routes' => [
-	   ['name' => 'page#index', 'url' => '/', 'verb' => 'GET'],
-	   ['name' => 'page#do_echo', 'url' => '/echo', 'verb' => 'POST'],
+	   ['name' => 'Page#index', 'url' => '/', 'verb' => 'GET'],
 
-	   ['name' => 'page#get_team', 'url' => '/api/v1.0/team', 'verb' => 'GET'],
-	   ['name' => 'page#get_chores', 'url' => '/api/v1.0/team/{teamId}/chores', 'verb' => 'GET'],
-	   ['name' => 'page#post_chores', 'url' => '/api/v1.0/team/{teamId}/chores', 'verb' => 'POST'],
-	   ['name' => 'page#submit_work', 'url' => '/api/v1.0/team/{teamId}/chores/work', 'verb' => 'POST'],
+	   ['name' => 'API#getTeam', 'url' => '/api/v1.0/team', 'verb' => 'GET'],
+
+	   ['name' => 'API#getChores', 'url' => '/api/v1.0/team/{teamId}/chores', 'verb' => 'GET'],
+	   ['name' => 'API#postChores', 'url' => '/api/v1.0/team/{teamId}/chores', 'verb' => 'POST'],
+
+	   ['name' => 'API#getWorklog', 'url' => '/api/v1.0/team/{teamId}/work', 'verb' => 'GET'],
+	   ['name' => 'API#submitWork', 'url' => '/api/v1.0/team/{teamId}/work', 'verb' => 'POST'],
     ]
 ];

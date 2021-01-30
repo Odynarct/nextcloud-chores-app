@@ -11,5 +11,10 @@ return [
     'routes' => [
 	   ['name' => 'page#index', 'url' => '/', 'verb' => 'GET'],
 	   ['name' => 'page#do_echo', 'url' => '/echo', 'verb' => 'POST'],
+
+	   ['name' => 'page#get_team', 'url' => '/api/v1.0/team', 'verb' => 'GET'],
+	   ['name' => 'page#get_chores', 'url' => '/api/v1.0/team/{teamId}/chores', 'verb' => 'GET'],
+	   ['name' => 'page#post_chores', 'url' => '/api/v1.0/team/{teamId}/chores', 'verb' => 'POST'],
+	   ['name' => 'page#submit_work', 'url' => '/api/v1.0/team/{teamId}/chores/work', 'verb' => 'POST'],
     ]
 ];

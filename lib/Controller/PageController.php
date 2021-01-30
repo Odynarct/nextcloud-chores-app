@@ -2,30 +2,148 @@
 namespace OCA\Chores\Controller;
 
 use OCP\IRequest;
-use OCP\AppFramework\Http\TemplateResponse;
+use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\DataResponse;
+use OCP\AppFramework\Http\TemplateResponse;
 use OCP\AppFramework\Controller;
+use OCP\AppFramework\Db\DoesNotExistException;
+
+use OCA\Chores\Db\Team;
+use OCA\Chores\Db\TeamMapper;
+use OCA\Chores\Db\Chore;
+use OCA\Chores\Db\ChoreMapper;
+use OCA\Chores\Db\MemberMapper;
+
+use OCA\Chores\Service\WorklogService;
 
 class PageController extends Controller {
-	private $userId;
+  private $userId;
 
-	public function __construct($AppName, IRequest $request, $UserId){
-		parent::__construct($AppName, $request);
-		$this->userId = $UserId;
-	}
+  // IUserManager
+  // userManage->get(userId)
 
-	/**
-	 * CAUTION: the @Stuff turns off security checks; for this page no admin is
-	 *          required and no CSRF check. If you don't know what CSRF is, read
-	 *          it up in the docs or you might create a security hole. This is
-	 *          basically the only required method to add this exemption, don't
-	 *          add it to any other method if you don't exactly know what it does
-	 *
-	 * @NoAdminRequired
-	 * @NoCSRFRequired
-	 */
-	public function index() {
-		return new TemplateResponse('chores', 'index');  // templates/index.php
-	}
+  public function __construct($AppName, IRequest $request,
+    TeamMapper $teamMapper, ChoreMapper $choreMapper,
+    MemberMapper $memberMapper, WorklogService $worklogService,
+    $UserId){
+    parent::__construct($AppName, $request);
+    $this->teamMapper = $teamMapper;
+    $this->choreMapper = $choreMapper;
+    $this->memberMapper = $memberMapper;
+    $this->userId = $UserId;
+
+    $this->worklogService = $worklogService;
+  }
+
+  /**
+   * @NoAdminRequired
+   * @NoCSRFRequired
+   */
+  public function index() {
+    return new TemplateResponse('chores', 'index');  // templates/index.php
+  }
+
+  /**
+   * @NoAdminRequired
+   * @NoCSRFRequired
+   */
+  public function getChores(int $teamId) {
+    try {
+      $team = $this->teamMapper->find($this->userId);
+      if ($teamId != $team->id) {
+        throw new DoesNotExistException("not found");
+      }
+      $chores = $this->choreMapper->findAll($team->id);
+      return new DataResponse($chores, Http::STATUS_OK);
+    } catch (DoesNotExistException $e) {
+      return new DataResponse([], Http::STATUS_NOT_FOUND);;
+    }
+  }
+
+  /**
+   * @NoAdminRequired
+   * @NoCSRFRequired
+   */
+  public function postChores(int $teamId) {
+    try {
+      $team = $this->teamMapper->find($this->userId);
+      if ($teamId != $team->id) {
+        throw new DoesNotExistException("not found");
+      }
+      $userId = $this->userId;
+      $choresPOST = $this->request->getParam("chores");
+      $chores = array_map(function($params) use ($team, $userId) {
+        return Chore::fromParams([
+          "teamId" => $team->id,
+          "name" => $params["name"],
+          "assigneeUid" => $userId,
+          "points" => $params["points"],
+          "due" => $params["due"],
+          "repeat" => $params["repeat"],
+        ]);
+      }, $choresPOST);
+
+      $allResponses = [];
+      foreach ($chores as $chore) {
+        try {
+          $this->choreMapper->insert($chore);
+          array_push($allResponses, [
+            "success" => true,
+            "id" => $chore->id,
+          ]);
+        } catch (\Exception $e) {
+          error_log("unable to add chore:" . $e);
+          array_push($allResponses, [
+            "success" => false,
+            "id" => null,
+            "error" => "unable to persist chore",
+          ]);
+        }
+      }
+      return new DataResponse(["result" => $allResponses], Http::STATUS_OK);
+    } catch (DoesNotExistException $e) {
+      return new DataResponse([], Http::STATUS_NOT_FOUND);;
+    }
+  }
+
+  /**
+   * @NoAdminRequired
+   * @NoCSRFRequired
+   */
+  public function getTeam() {
+    try {
+      $team = $this->teamMapper->find($this->userId);
+      $team->setMembers($this->memberMapper->findByTeam($team->id));
+      return new DataResponse($team, Http::STATUS_OK);
+    } catch (DoesNotExistException $e) {
+      return new DataResponse([], Http::STATUS_NO_CONTENT);;
+    }
+  }
+
+  /**
+   * @NoAdminRequired
+   * @NoCSRFRequired
+   */
+  public function submitWork() {
+    $work = $this->request->getParam("work");
+
+    $ok = [];
+    $error = [];
+
+    foreach ($work as $workItem) {
+      try {
+        $this->worklogService->submitWorkAndAddPoints(1, $workItem);
+        array_push($ok, $workItem["id"]);
+      } catch (\Exception $e) {
+        array_push($error, $workItem["id"]);
+      }
+    }
+
+    return new DataResponse([
+      "ok" => $ok,
+      "error" => $error,
+    ], Http::STATUS_OK);
+
+  }
 
 }

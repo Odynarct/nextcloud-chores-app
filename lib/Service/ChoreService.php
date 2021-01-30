@@ -1,7 +1,7 @@
 <?php
 namespace OCA\Chores\Service;
 
-use OCP\IDbConnection;
+use OCP\IDBConnection;
 
 use OCA\Chores\Db\ChoreMapper;
 use OCA\Chores\Db\WorklogItem;
@@ -12,7 +12,7 @@ class ChoreService {
   private $conn;
   private $choreMapper;
 
-  public function __construct(IDbConnection $db, ChoreMapper $choreMapper) {
+  public function __construct(IDBConnection $db, ChoreMapper $choreMapper) {
     $this->conn = $db;
     $this->choreMapper = $choreMapper;
   }

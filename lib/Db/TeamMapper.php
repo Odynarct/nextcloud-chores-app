@@ -1,12 +1,12 @@
 <?php
 namespace OCA\Chores\Db;
 
-use OCP\IDbConnection;
+use OCP\IDBConnection;
 use OCP\AppFramework\Db\QBMapper;
 
 class TeamMapper extends QBMapper {
 
-  public function __construct(IDbConnection $db) {
+  public function __construct(IDBConnection $db) {
     parent::__construct($db, 'chores_teams', Team::class);
   }
 

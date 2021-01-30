@@ -7,7 +7,9 @@ use OCP\AppFramework\Db\Entity;
 
 class TeamMember extends Entity implements JsonSerializable {
 
-    protected $userId;
+    protected $teamId;
+    protected $name;
+    protected $ownerUserId;
 
     public function __construct() {
         $this->addType('team_id', 'integer');

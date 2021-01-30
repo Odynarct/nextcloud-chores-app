@@ -19,6 +19,11 @@ use OCA\Chores\Service\WorklogService;
 class PageController extends Controller {
   private $userId;
 
+  private $choreMapper;
+  private $memberMapper;
+  private $teamMapper;
+  private $worklogService;
+
   // IUserManager
   // userManage->get(userId)
 

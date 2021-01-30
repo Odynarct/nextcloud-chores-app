@@ -3,7 +3,7 @@ namespace OCA\Chores\Service;
 
 use \DateTimeImmutable;
 
-use OCP\IDbConnection;
+use OCP\IDBConnection;
 
 use OCA\Chores\Db\ChoreMapper;
 use OCA\Chores\Db\WorklogItem;
@@ -16,7 +16,7 @@ class WorklogService {
   private $memberMapper;
   private $workMapper;
 
-  public function __construct(IDbConnection $db, WorkMapper $workMapper,
+  public function __construct(IDBConnection $db, WorkMapper $workMapper,
     MemberMapper $memberMapper, ChoreMapper $choreMapper) {
     $this->conn = $db;
     $this->choreMapper = $choreMapper;

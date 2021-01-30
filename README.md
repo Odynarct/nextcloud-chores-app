@@ -9,21 +9,9 @@ The app can be built by using the provided Makefile by running:
 
 This requires the following things to be present:
 * make
-* which
+* composer
+* npm: for building and testing everything JS
 * tar: for building the archive
-* curl: used if phpunit and composer are not installed to fetch them from the web
-* npm: for building and testing everything JS, only required if a package.json is placed inside the **js/** folder
-
-The make command will install or update Composer dependencies if a composer.json is present and also **npm run build** if a package.json is present in the **js/** folder. The npm **build** script should use local paths for build systems and package managers, so people that simply want to build the app won't need to install npm libraries globally, e.g.:
-
-**package.json**:
-```json
-"scripts": {
-    "test": "node node_modules/gulp-cli/bin/gulp.js karma",
-    "prebuild": "npm install && node_modules/bower/bin/bower install && node_modules/bower/bin/bower update",
-    "build": "node node_modules/gulp-cli/bin/gulp.js"
-}
-```
 
 
 ## Publish to App Store
@@ -39,8 +27,6 @@ You can use the provided Makefile to run all tests by using:
 
     make test
 
-This will run the PHP unit and integration tests and if a package.json is present in the **js/** folder will execute **npm run test**
-
 Of course you can also install [PHPUnit](http://phpunit.de/getting-started.html) and use the configurations directly:
 
     phpunit -c phpunit.xml
@@ -51,7 +37,7 @@ or:
 
 for integration tests
 
-# @nc-chores/frontend
+# Vue.js Frontend Development
 
 ## Project setup
 ```
@@ -59,19 +45,20 @@ npm install
 ```
 
 ### Compiles and hot-reloads for development
+
+Configure your local Nextcloud URL in `vue.config.js`:
+
 ```
-npm run serve
+const NEXTCLOUD_URL = 'http://localhost:8000/';
 ```
 
-### Compiles and minifies for production
+And then launch the Webpack dev server:
+
 ```
-npm run build
+npm run serve
 ```
 
 ### Lints and fixes files
 ```
 npm run lint
 ```
-
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).

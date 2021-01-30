@@ -47,15 +47,20 @@ class APIController extends Controller {
    */
   public function getChores(int $teamId) {
     try {
-      $team = $this->teamMapper->find($this->userId);
-      if ($teamId != $team->id) {
-        throw new DoesNotExistException("not found");
-      }
+      $team = $this->checkAccess($this->userId, $teamId);
       $chores = $this->choreMapper->findAll($team->id);
       return new DataResponse($chores, Http::STATUS_OK);
     } catch (DoesNotExistException $e) {
       return new DataResponse([], Http::STATUS_NOT_FOUND);;
     }
+  }
+
+  private function checkAccess(string $userId, int $teamId): Team {
+    $team = $this->teamMapper->find($userId);
+    if ($teamId != $team->id) {
+      throw new DoesNotExistException("not found");
+    }
+    return $team;
   }
 
   /**
@@ -64,10 +69,7 @@ class APIController extends Controller {
    */
   public function postChores(int $teamId) {
     try {
-      $team = $this->teamMapper->find($this->userId);
-      if ($teamId != $team->id) {
-        throw new DoesNotExistException("not found");
-      }
+      $team = $this->checkAccess($this->userId, $teamId);
       $userId = $this->userId;
       $choresPOST = $this->request->getParam("chores");
       $chores = array_map(function($params) use ($team, $userId) {
@@ -122,7 +124,8 @@ class APIController extends Controller {
    * @NoAdminRequired
    * @NoCSRFRequired
    */
-  public function submitWork() {
+  public function submitWork(string $teamId) {
+    $team = $this->checkAccess($this->userId, $teamId);
     $work = $this->request->getParam("work");
 
     $ok = [];
@@ -132,7 +135,7 @@ class APIController extends Controller {
 
     foreach ($work as $workItem) {
       try {
-        $this->worklogService->submitWorkAndAddPoints(1, $workItem, $now);
+        $this->worklogService->submitWorkAndAddPoints($team->id, $workItem, $now);
         array_push($ok, $workItem["id"]);
       } catch (\Exception $e) {
         array_push($error, $workItem["id"]);

@@ -54,8 +54,8 @@ class WorklogService {
       $this->workMapper->insert(WorklogItem::fromParams([
         "id" => $workItem["id"],
         "teamId" => $teamId,
-        "doneTimestamp" => $workTime,
-        "submitTimestamp" => $submitTimestamp,
+        "doneTimestampDate" => $workTime,
+        "submitTimestampDate" => $submitTimestamp,
         "memberUid" => $workItem["member_uid"],
         "name" => "stubname",
         "points" => $pointsForChore,

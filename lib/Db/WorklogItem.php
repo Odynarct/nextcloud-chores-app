@@ -1,6 +1,7 @@
 <?php
 namespace OCA\Chores\Db;
 
+use DateTimeImmutable;
 use JsonSerializable;
 
 use OCP\AppFramework\Db\Entity;
@@ -23,6 +24,43 @@ class WorklogItem extends Entity implements JsonSerializable {
     $this->addType('name', 'string');
     $this->addType('points', 'string');
   }
+
+  public function getSubmitTimestamp(): string {
+    return $this->getSubmitTimestampDate()->format("c");
+  }
+
+  public function setSubmitTimestamp(string $submitTimestampStr) {
+    $this->submitTimestamp = new DateTimeImmutable($submitTimestampStr);
+    $this->markFieldUpdated("submitTimestamp");
+  }
+
+  public function getSubmitTimestampDate(): DateTimeImmutable {
+    return $this->submitTimestamp;
+  }
+
+  public function setSubmitTimestampDate(DateTimeImmutable $submitTimestampDate) {
+    $this->submitTimestamp = $submitTimestampDate;
+    $this->markFieldUpdated("submitTimestamp");
+  }
+
+  public function getDoneTimestamp(): string {
+    return $this->getDoneTimestampDate()->format("c");
+  }
+
+  public function setDoneTimestamp(string $doneTimestampStr) {
+    $this->doneTimestamp = new DateTimeImmutable($doneTimestampStr);
+    $this->markFieldUpdated("doneTimestamp");
+  }
+
+  public function getDoneTimestampDate(): DateTimeImmutable {
+    return $this->doneTimestamp;
+  }
+
+  public function setDoneTimestampDate(DateTimeImmutable $doneTimestampDate) {
+    $this->doneTimestamp = $doneTimestampDate;
+    $this->markFieldUpdated("doneTimestamp");
+  }
+
 
   public function jsonSerialize() {
     return [

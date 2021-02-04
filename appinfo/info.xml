@@ -17,7 +17,7 @@
     <navigations>
         <navigation>
             <name>Chores</name>
-            <route>chores.page.index</route>
+            <route>chores.Page.index</route>
         </navigation>
     </navigations>
 </info>

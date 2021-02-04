@@ -22,7 +22,7 @@ class WorklogItem extends Entity implements JsonSerializable {
     $this->addType('submitTimestamp', 'datetimetz_immutable');
     $this->addType('memberUid', 'string');
     $this->addType('name', 'string');
-    $this->addType('points', 'string');
+    $this->addType('points', 'integer');
   }
 
   public function getSubmitTimestamp(): string {

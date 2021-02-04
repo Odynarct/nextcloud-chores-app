@@ -5,6 +5,9 @@ Vue.use(VueRouter);
 
 //const Dashboard = () => import('./views/Dashboard.vue');
 import Dashboard from './views/Dashboard.vue';
+import ChoreDetailsSidebar from './views/ChoreDetailsSidebar.vue';
+
+import Sidebar from './components/Sidebar.vue';
 
 export default new VueRouter({
   routes: [
@@ -12,6 +15,7 @@ export default new VueRouter({
       path: '/',
       components: {
         default: Dashboard,
+        sidebar: Sidebar,
       },
       props: true,
       name: 'dashboard',
@@ -20,9 +24,26 @@ export default new VueRouter({
       path: '/all',
       components: {
         default: Dashboard,
+        sidebar: Sidebar,
       },
       props: true,
-      name: 'dashboard',
+      name: 'dashboard.all',
+      children: [
+        {
+          path: 'chore/:choreId',
+          name: 'chore.details',
+          components: {
+            sidebar: ChoreDetailsSidebar,
+          },
+          props: {
+            sidebar: (route) => {
+              return {
+                choreId: parseInt(route.params.choreId),
+              }
+            },
+          },
+        },
+      ],
     },
   ],
 });

@@ -1,10 +1,12 @@
 <template>
 <div>
-  <h1>Dashboard - {{team.name}}</h1>
+  <h1>Dashboard - {{store.team.name}}</h1>
   <ul>
-    <li v-for="(chore) in chores" :key="chore.id">
-      {{chore.name}}
-      <UserBubble :user="chore.assignee" />
+    <li v-for="(chore) in store.chores" :key="chore.id">
+      <router-link :to="`/all/chore/${chore.id}`">
+        {{chore.name}}
+      </router-link>
+      <UserBubble :user="chore.assignee" :displayName="chore.assignee" />
     </li>
   </ul>
 </div>
@@ -12,7 +14,6 @@
 
 <script>
 
-import { generateUrl } from '@nextcloud/router';
 import { UserBubble } from '@nextcloud/vue';
 
 export default {
@@ -22,37 +23,14 @@ export default {
   },
   data() {
     return {
-      team: {
-        id: null,
-        name: 'unknown',
-      },
-      chores: [],
+      store: this.$root.$data.globalStore,
     }
   },
   mounted: async function() {
-    await this.loadTeamData();
-    this.loadChoresData();
+    await this.store.loadTeamData();
+    this.store.loadChoresData();
   },
   methods: {
-    loadChoresData: async function() {
-      return fetch(generateUrl(`/apps/chores/api/v1.0/team/${this.team.id}/chores`))
-      .then(response => {
-        return response.json();
-      })
-      .then(data => {
-        this.chores = data;
-      });
-    },
-
-    loadTeamData: async function() {
-      return fetch(generateUrl('/apps/chores/api/v1.0/team'))
-      .then(response => {
-        return response.json();
-      })
-      .then(data => {
-        this.team = data;
-      });
-    },
   },
 }
 </script>

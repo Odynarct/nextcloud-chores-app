@@ -33,6 +33,7 @@
         <router-view></router-view>
       </div>
     </AppContent>
+    <router-view name="sidebar" :visible="true" />
   </Content>
 </template>
 

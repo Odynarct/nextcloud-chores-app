@@ -60,11 +60,11 @@ class WorklogService {
         "teamId" => $teamId,
         "doneTimestampDate" => $workTime,
         "submitTimestampDate" => $submitTimestamp,
-        "memberUid" => $workItem["member_uid"],
-        "name" => "stubname",
+        "memberUid" => $workItem["member"],
+        "name" => $chore->getName(),
         "points" => $pointsForChore,
       ]));
-      $this->memberMapper->addPoints($workItem["member_uid"], $pointsForChore);
+      $this->memberMapper->addPoints($workItem["member"], $pointsForChore);
       $this->choreMapper->updateDueDate($choreId, $nextDueDate);
       $this->conn->commit();
     } catch (\Exception $e) {

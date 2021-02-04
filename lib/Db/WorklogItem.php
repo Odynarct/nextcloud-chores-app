@@ -66,8 +66,9 @@ class WorklogItem extends Entity implements JsonSerializable {
     return [
       'id' => $this->id,
       'member' => $this->memberUid,
-      'done' => $this->getDoneTimestamp(),
-      'submitted' => $this->getSubmitTimestamp(),
+      'work_time' => $this->getDoneTimestamp(),
+      'submit_time' => $this->getSubmitTimestamp(),
+      'name' => $this->name,
       'points' => $this->points,
     ];
   }

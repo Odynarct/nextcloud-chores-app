@@ -16,7 +16,7 @@ class WorklogItem extends Entity implements JsonSerializable {
   protected $points;
 
   public function __construct() {
-    $this->addType('id', 'guid');
+    $this->addType('id', 'string');
     $this->addType('teamId', 'integer');
     $this->addType('doneTimestamp', 'datetimetz_immutable');
     $this->addType('submitTimestamp', 'datetimetz_immutable');

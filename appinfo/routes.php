@@ -11,8 +11,15 @@ return [
     'routes' => [
 	   ['name' => 'Page#index', 'url' => '/', 'verb' => 'GET'],
 
+	   // Team Management
 	   ['name' => 'API#getTeam', 'url' => '/api/v1.0/team', 'verb' => 'GET'],
 	   ['name' => 'API#createTeam', 'url' => '/api/v1.0/team', 'verb' => 'POST'],
+	   ['name' => 'API#inviteUserToTeam', 'url' => '/api/v1.0/team/{teamId}/invites', 'verb' => 'POST'],
+
+	   // Account
+	   ['name' => 'API#getOwnTeam', 'url' => '/api/v1.0/account/team', 'verb' => 'GET'],
+	   ['name' => 'API#getOwnInvitations', 'url' => '/api/v1.0/account/invites', 'verb' => 'GET'],
+	   ['name' => 'API#acceptInvitation', 'url' => '/api/v1.0/account/invites/accept', 'verb' => 'POST'],
 
 	   ['name' => 'API#getChores', 'url' => '/api/v1.0/team/{teamId}/chores', 'verb' => 'GET'],
 	   ['name' => 'API#postChores', 'url' => '/api/v1.0/team/{teamId}/chores', 'verb' => 'POST'],

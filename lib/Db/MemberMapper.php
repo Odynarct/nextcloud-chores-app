@@ -40,4 +40,21 @@ class MemberMapper extends QBMapper {
     }
   }
 
+  public function addTeamMember(int $teamId, string $userId) {
+    $qb = $this->db->getQueryBuilder();
+
+    $affectedRows =
+      $qb->insert($this->tableName)
+         ->values([
+           "team_id" => $qb->createNamedParameter($teamId),
+           "member_user_id" => $qb->createNamedParameter($userId),
+           "points" => $qb->createNamedParameter(0),
+         ])
+         ->execute();
+    assert(is_int($affectedRows));
+    if ($affectedRows != 1) {
+      throw new \Exception("could not add user to team");
+    }
+  }
+
 }

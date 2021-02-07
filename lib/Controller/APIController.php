@@ -13,6 +13,8 @@ use OCA\Chores\Db\Team;
 use OCA\Chores\Db\TeamMapper;
 use OCA\Chores\Db\Chore;
 use OCA\Chores\Db\ChoreMapper;
+use OCA\Chores\Db\Invite;
+use OCA\Chores\Db\InviteMapper;
 use OCA\Chores\Db\Member;
 use OCA\Chores\Db\MemberMapper;
 
@@ -31,15 +33,69 @@ class APIController extends Controller {
 
   public function __construct($AppName, IRequest $request,
     TeamMapper $teamMapper, ChoreMapper $choreMapper,
+    InviteMapper $inviteMapper,
     MemberMapper $memberMapper, WorklogService $worklogService,
     $UserId){
     parent::__construct($AppName, $request);
     $this->teamMapper = $teamMapper;
     $this->choreMapper = $choreMapper;
+    $this->inviteMapper = $inviteMapper;
     $this->memberMapper = $memberMapper;
     $this->userId = $UserId;
 
     $this->worklogService = $worklogService;
+  }
+
+  /**
+   * @NoAdminRequired
+   * @NoCSRFRequired
+   */
+  public function inviteUserToTeam(int $teamId) {
+    try {
+      $team = $this->checkAccess($this->userId, $teamId);
+      $inviteeUserId = $this->request->post['userId'];
+      $invite = $this->inviteMapper->createInvite($team->id, $inviteeUserId);
+      return new DataResponse($invite, Http::STATUS_OK);
+    } catch (DoesNotExistException $e) {
+      return new DataResponse([], Http::STATUS_NOT_FOUND);
+    }
+  }
+
+  /**
+   * @NoAdminRequired
+   * @NoCSRFRequired
+   */
+  public function getOwnInvitations() {
+    return new DataResponse($this->inviteMapper->findByUser($this->userId), Http::STATUS_OK);
+  }
+
+  /**
+   * @NoAdminRequired
+   * @NoCSRFRequired
+   */
+  public function acceptInvitation() {
+    $teamId = intval($this->request->post["teamId"]);
+    //$inviteId = $this->request->post["inviteId"];
+
+    $invite = $this->inviteMapper->findByTeamAndUser($teamId, $this->userId);
+    if ($invite === null) {
+      return new DataResponse(["code" => "e002", "message" => "invite not found"],
+        Http::STATUS_NOT_FOUND);
+    }
+    $this->memberMapper->addTeamMember($invite->getTeamId(), $this->userId);
+    $this->inviteMapper->delete($invite);
+
+    $team = $this->checkAccess($this->userId, $teamId);
+
+    return new DataResponse($team, Http::STATUS_OK);
+  }
+
+  /**
+   * @NoAdminRequired
+   * @NoCSRFRequired
+   */
+  public function getOwnTeam() {
+    return $this->getTeam();
   }
 
   /**

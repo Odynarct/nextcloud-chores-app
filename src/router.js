@@ -5,6 +5,7 @@ Vue.use(VueRouter);
 
 //const Dashboard = () => import('./views/Dashboard.vue');
 import Dashboard from './views/Dashboard.vue';
+import TeamOverview from './views/TeamOverview.vue';
 import ChoreDetailsSidebar from './views/ChoreDetailsSidebar.vue';
 
 import Sidebar from './components/Sidebar.vue';
@@ -14,7 +15,7 @@ export default new VueRouter({
     {
       path: '/',
       components: {
-        default: Dashboard,
+        default: TeamOverview,
         sidebar: Sidebar,
       },
       props: true,

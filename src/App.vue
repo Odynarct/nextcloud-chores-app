@@ -126,6 +126,7 @@ export default {
   /*text-align: center;*/
   color: #2c3e50;
   margin-top: 60px;
+  padding: 15px;
 }
 .icon-no-team {
   background-image: url(../img/app_grey.svg);

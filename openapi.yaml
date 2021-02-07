@@ -19,7 +19,7 @@ paths:
         200:
           description: Team info
           content:
-            application/json:    
+            application/json:
               schema:
                 $ref: "#/components/schemas/Team"
         default:
@@ -77,10 +77,29 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
 
+  /account/team:
+    get:
+      summary: Get team information for the current user
+      operationId: getOwnTeam
+      tags:
+        - user
+      responses:
+        200:
+          description: Team info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Team"
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /account/invites:
     get:
       summary: List own pending invitations
-      operationId: getInvitations
+      operationId: getOwnInvitations
       tags:
         - user
       responses:
@@ -180,7 +199,7 @@ paths:
         200:
           description: An array of chores
           content:
-            application/json:    
+            application/json:
               schema:
                 type: array
                 items:
@@ -264,11 +283,11 @@ paths:
           format: date-time
         description: |
           Only return worklog items with a submit_time starting from this time
-          
+
           Clients can use this to fetch only "new" worklog items by passing the
           `MAX()` of their locally known work items' `submit_time`s
     get:
-      summary: Get worklog 
+      summary: Get worklog
       operationId: getWorklog
       tags:
         - worklog
@@ -276,7 +295,7 @@ paths:
         200:
           description: An array of worklog items (may be empty)
           content:
-            application/json:    
+            application/json:
               schema:
                 required: [worklog]
                 properties:
@@ -395,6 +414,10 @@ components:
           type: integer
           format: teamId
           example: 1
+          readOnly: true
+        teamName:
+          type: string
+          example: "Super Team"
           readOnly: true
         userId:
           type: string

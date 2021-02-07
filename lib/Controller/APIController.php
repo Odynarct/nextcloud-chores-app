@@ -13,6 +13,7 @@ use OCA\Chores\Db\Team;
 use OCA\Chores\Db\TeamMapper;
 use OCA\Chores\Db\Chore;
 use OCA\Chores\Db\ChoreMapper;
+use OCA\Chores\Db\Member;
 use OCA\Chores\Db\MemberMapper;
 
 use OCA\Chores\Service\WorklogService;
@@ -130,6 +131,35 @@ class APIController extends Controller {
     } catch (DoesNotExistException $e) {
       return new DataResponse([], Http::STATUS_NOT_FOUND);;
     }
+  }
+
+  /**
+   * @NoAdminRequired
+   * @NoCSRFRequired
+   */
+  public function createTeam() {
+    try {
+      $team = $this->teamMapper->find($this->userId);
+      return new DataResponse([
+        "code" => "e001",
+        "message" => "User is already member of a team"
+      ], Http::STATUS_CONFLICT);
+    } catch (DoesNotExistException $e) {
+      // User is not yet member of a team, continue
+    }
+    $team = Team::fromParams([
+      "teamName" => $this->request->post["name"],
+      "ownerUserId" => $this->userId,
+    ]);
+    $team = $this->teamMapper->insert($team);
+    $founderMember = Member::fromParams([
+      "teamId" => $team->id,
+      "memberUserId" => $this->userId,
+      "points" => 0,
+    ]);
+    $founderMember = $this->memberMapper->insert($founderMember);
+    $team->setMembers([$founderMember]);
+    return new DataResponse($team, Http::STATUS_CREATED);;
   }
 
   /**

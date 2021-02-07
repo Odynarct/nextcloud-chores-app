@@ -12,6 +12,7 @@ return [
 	   ['name' => 'Page#index', 'url' => '/', 'verb' => 'GET'],
 
 	   ['name' => 'API#getTeam', 'url' => '/api/v1.0/team', 'verb' => 'GET'],
+	   ['name' => 'API#createTeam', 'url' => '/api/v1.0/team', 'verb' => 'POST'],
 
 	   ['name' => 'API#getChores', 'url' => '/api/v1.0/team/{teamId}/chores', 'verb' => 'GET'],
 	   ['name' => 'API#postChores', 'url' => '/api/v1.0/team/{teamId}/chores', 'verb' => 'POST'],

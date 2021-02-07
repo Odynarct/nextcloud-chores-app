@@ -1,9 +1,9 @@
 <template>
   <Content app-name="chores">
-    <AppNavigation>
+    <AppNavigation v-if="store.haveTeamInfo && userHasTeam">
       <template #list>
         <AppNavigationNew text="Add new Chore" button-class="icon-add" />
-        <AppNavigationItem title="Overview" :pinned="false"
+        <AppNavigationItem :title="`Team - ${store.team.name}`" :pinned="false"
         icon="icon-home" :open="false" :allow-collaps="true"
         to="/" />
         <AppNavigationItem title="All Chores" :pinned="false"
@@ -24,13 +24,51 @@
         to="/history" />
       </template>
       <template #footer>
-        <AppNavigationItem title="Members" icon="icon-contacts-dark" />
+        <AppNavigationItem title="Members" icon="icon-contacts-dark" to="/" />
         <AppNavigationItem title="Settings" icon="icon-settings" />
       </template>
     </AppNavigation>
-    <AppContent>
+    <AppContent v-if="store.haveTeamInfo && userHasTeam">
       <div class="app-body">
         <router-view></router-view>
+      </div>
+    </AppContent>
+
+    <AppNavigation v-if="store.haveTeamInfo && !userHasTeam">
+      <template #list>
+        <AppNavigationNew text="Create new team" button-class="icon-add" />
+        <AppNavigationItem title="Invitations" class="active">
+          <AppNavigationCounter slot="counter" :highlighted="false">
+            0
+          </AppNavigationCounter>
+        </AppNavigationItem>
+      </template>
+      <template #footer>
+        <AppNavigationItem title="Settings" icon="icon-settings" />
+      </template>
+    </AppNavigation>
+    <AppContent v-if="store.haveTeamInfo && !userHasTeam">
+      <div class="app-body no-team-info">
+        <div class="icon-no-team" role="img"></div>
+        <div class="create-team-area">
+        <h2>
+        You're not part of any team yet
+        </h2>
+        <h2>
+          Create Team
+        </h2>
+        <p>
+          Create a new team to get started or ask someone for an invitation.
+        </p>
+        <div>
+          <form>
+            <input class="no-close" type="text" placeholder="Team name"
+            v-model="newTeamName" required />
+            <input type="submit" class="icon-confirm" value=" "
+            @click="createTeam" />
+          </form>
+        </div>
+        </div>
       </div>
     </AppContent>
     <router-view name="sidebar" :visible="true" />
@@ -51,7 +89,32 @@ export default {
     AppNavigationItem,
     AppNavigationNew,
     Content,
-  }
+  },
+  data() {
+    return {
+      store: this.$root.$data.globalStore,
+    }
+  },
+  methods: {
+    createTeam() {
+      if (!this.newTeamName || this.newTeamName === '') {
+        return false;
+      }
+      console.log(`create team: ${this.newTeamName}`);
+      this.store.createNewTeam({
+        name: this.newTeamName,
+      });
+      return false;
+    },
+  },
+  mounted: async function() {
+    await this.store.loadTeamData();
+  },
+  computed: {
+    userHasTeam() {
+      return this.store.team !== null;
+    },
+  },
 }
 </script>
 
@@ -63,5 +126,23 @@ export default {
   /*text-align: center;*/
   color: #2c3e50;
   margin-top: 60px;
+}
+.icon-no-team {
+  background-image: url(../img/app_grey.svg);
+  background-size: 64px;
+  width: 64px;
+  height: 64px;
+}
+.no-team-info {
+  padding: 1rem;
+  height: 60%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.create-team-area {
+  margin: 0 auto;
+  text-align: center;
 }
 </style>

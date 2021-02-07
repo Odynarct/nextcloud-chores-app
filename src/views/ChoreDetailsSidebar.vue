@@ -31,6 +31,7 @@
   <div class="sidebar-entry-field">
     <DatetimePicker v-model="due" />
   </div>
+  <span v-if="debug" class="muted">{{editChore.due}}</span>
 </div>
 
 <div class="sidebar-entry">
@@ -121,6 +122,20 @@ const WEEKDAY_NAMES = [
   'Saturday',
 ];
 
+function dateFormatISO8601(date) {
+  const offset = -date.getTimezoneOffset();
+  const absOffset = Math.abs(offset);
+  const offsetSign = offset >= 0 ? '+' : '-';
+  const pad = function(num) {
+    const rounded = Math.floor(num);
+    return (rounded < 10 ? '0' : '') + rounded;
+  };
+  return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`
+    + 'T'
+    + `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
+    + `${offsetSign}${pad(absOffset / 60)}:${pad(absOffset % 60)}`;
+}
+
 export default {
   name: 'ChoreDetailsSidebar',
   props: {
@@ -186,7 +201,11 @@ export default {
         return new Date(this.editChore.due);
       },
       set(value) {
-        this.editChore.due = value.toISOString();
+        const clone = new Date(value);
+        clone.setHours(12);
+        clone.setMinutes(0);
+        clone.setSeconds(0);
+        this.editChore.due = dateFormatISO8601(clone);
       },
     },
     repeatScheduleText() {

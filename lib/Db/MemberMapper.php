@@ -10,6 +10,22 @@ class MemberMapper extends QBMapper {
     parent::__construct($db, 'chores_team_members', Member::class);
   }
 
+  public function teamHasMember(int $teamId, string $userId): bool {
+    $qb = $this->db->getQueryBuilder();
+
+    $qb->select('m.team_id')
+       ->from($this->tableName, 'm')
+       ->where(
+         $qb->expr()->eq('m.member_user_id', $qb->createNamedParameter($userId))
+       )
+       ->andWhere(
+         $qb->expr()->eq('m.team_id', $qb->createNamedParameter($teamId))
+       )
+       ;
+    $found = $this->findEntities($qb);
+    return count($found) > 0;
+  }
+
   public function findByTeam(int $teamId) {
     $qb = $this->db->getQueryBuilder();
 

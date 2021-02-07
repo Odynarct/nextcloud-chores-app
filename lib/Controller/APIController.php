@@ -4,6 +4,7 @@ namespace OCA\Chores\Controller;
 use \DateTimeImmutable;
 
 use OCP\IRequest;
+use OCP\IUserManager;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\AppFramework\Controller;
@@ -26,21 +27,21 @@ class APIController extends Controller {
   private $choreMapper;
   private $memberMapper;
   private $teamMapper;
+  private $userManager;
   private $worklogService;
-
-  // IUserManager
-  // userManage->get(userId)
 
   public function __construct($AppName, IRequest $request,
     TeamMapper $teamMapper, ChoreMapper $choreMapper,
     InviteMapper $inviteMapper,
     MemberMapper $memberMapper, WorklogService $worklogService,
+    IUserManager $userManager,
     $UserId){
     parent::__construct($AppName, $request);
     $this->teamMapper = $teamMapper;
     $this->choreMapper = $choreMapper;
     $this->inviteMapper = $inviteMapper;
     $this->memberMapper = $memberMapper;
+    $this->userManager = $userManager;
     $this->userId = $UserId;
 
     $this->worklogService = $worklogService;
@@ -54,6 +55,16 @@ class APIController extends Controller {
     try {
       $team = $this->checkAccess($this->userId, $teamId);
       $inviteeUserId = $this->request->post['userId'];
+      if (strlen($inviteeUserId) === 0) {
+        return new DataResponse(null, Http::STATUS_BAD_REQUEST);
+      }
+      if ($this->memberMapper->teamHasMember($team->id, $inviteeUserId)) {
+        return new DataResponse(["code" => "e004", "message" => "Invited user is already a member of that team"], Http::STATUS_CONFLICT);
+      }
+      $user = $this->userManager->get($inviteeUserId);
+      if ($user === null) {
+        return new DataResponse(["code" => "e003", "message" => "Invitee does not exist"], Http::STATUS_NOT_FOUND);
+      }
       $invite = $this->inviteMapper->createInvite($team->id, $inviteeUserId);
       return new DataResponse($invite, Http::STATUS_OK);
     } catch (DoesNotExistException $e) {
@@ -226,6 +237,7 @@ class APIController extends Controller {
     try {
       $team = $this->teamMapper->find($this->userId);
       $team->setMembers($this->memberMapper->findByTeam($team->id));
+      $team->setInvites($this->inviteMapper->findByTeam($team->id));
       return new DataResponse($team, Http::STATUS_OK);
     } catch (DoesNotExistException $e) {
       return new DataResponse([], Http::STATUS_NO_CONTENT);;

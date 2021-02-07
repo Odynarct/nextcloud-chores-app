@@ -65,11 +65,12 @@ class InviteMapper extends QBMapper {
   public function findByUser(string $userId) {
     $qb = $this->db->getQueryBuilder();
 
-    $qb->select('i.*')
+    $qb->select('i.*', 't.team_name')
        ->from($this->tableName, 'i')
        ->where(
          $qb->expr()->eq('i.user_id', $qb->createNamedParameter($userId))
        )
+       ->innerJoin('i', 'chores_teams', 't', 't.id = i.team_id')
        ;
     return $this->findEntities($qb);
   }

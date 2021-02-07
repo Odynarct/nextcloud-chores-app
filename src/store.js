@@ -1,14 +1,39 @@
 import { generateUrl } from '@nextcloud/router';
 
+const API_BASE = '/apps/chores/api/v1.0';
+
+function get(url) {
+  return fetch(
+    generateUrl(API_BASE + url)
+  );
+}
+function send(url, data, method) {
+  return fetch(
+    generateUrl(API_BASE + url),
+    {
+      method,
+      body: JSON.stringify(data),
+      headers: {'content-type': 'application/json'},
+    });
+}
+function post(url, data) {
+  return send(url, data, 'POST');
+}
+function patch(url, data) {
+  return send(url, data, 'PATCH');
+}
+
 export default {
   chores: [],
   team: {
     id: null,
     name: 'unknown',
+    invites: [],
   },
+  invites: [],
   haveTeamInfo: false,
   loadChoresData: async function() {
-    return fetch(generateUrl(`/apps/chores/api/v1.0/team/${this.team.id}/chores`))
+    return get(`/team/${this.team.id}/chores`)
       .then(response => {
         return response.json();
       })
@@ -17,15 +42,8 @@ export default {
       });
   },
   saveChoresData: async function(updatedChore) {
-    return fetch(
-      generateUrl(`/apps/chores/api/v1.0/team/${this.team.id}/chores/${updatedChore.id}`),
-      {
-        method: 'PATCH',
-        body: JSON.stringify(updatedChore),
-        headers: {
-          'content-type': 'application/json',
-        },
-      })
+    return patch(`/team/${this.team.id}/chores/${updatedChore.id}`,
+      updatedChore)
       .then(response => {
         return response.json();
       })
@@ -41,12 +59,7 @@ export default {
   },
 
   createNewTeam: async function(team) {
-    return fetch(generateUrl('/apps/chores/api/v1.0/team'), 
-      {
-        method: 'POST',
-        body: JSON.stringify(team),
-        headers: {'content-type': 'application/json'},
-      })
+    return post('/team', team)
       .then(async(response) => {
         if (response.status === 201) {
           this.team = await response.json();
@@ -56,7 +69,7 @@ export default {
   },
 
   loadTeamData: async function() {
-    return fetch(generateUrl('/apps/chores/api/v1.0/team'))
+    return get('/team')
       .then(async(response) => {
         if (response.status === 200) {
           this.team = await response.json();
@@ -64,11 +77,35 @@ export default {
         } else if (response.status === 204){
           this.team = null;
           this.haveTeamInfo = true;
+          this.getOwnInvitations();
         }
       });
   },
 
   choreById: function(choreId) {
     return this.chores.find(chore => chore.id === choreId);
-  }
+  },
+
+  createUserInvitation: function(userId) {
+    return post(`/team/${this.team.id}/invites`, {userId})
+      .then((res) => {
+        this.loadTeamData();
+        return res;
+      });
+  },
+
+  getOwnInvitations: function() {
+    return get('/account/invites')
+      .then(response => response.json())
+      .then(data => {
+        this.invites = data;
+      });
+  },
+  acceptInvitation: function(invitation) {
+    return post('/account/invites/accept', invitation)
+      .then(response => response.json())
+      .then(data => {
+        this.team = data;
+      });
+  },
 };

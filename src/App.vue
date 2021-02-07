@@ -51,11 +51,28 @@
       <div class="app-body no-team-info">
         <div class="icon-no-team" role="img"></div>
         <div class="create-team-area">
-        <h2>
+        <strong>
         You're not part of any team yet
-        </h2>
+        </strong>
+
+        <div v-if="store.invites.length >= 1">
+          <ul>
+            <li v-for="(invite) in store.invites" :key="invite.teamId">
+              <h2>
+                Join team "{{invite.teamName}}"
+              </h2>
+              <p>
+                Join this team by accepting the invitation:
+              </p>
+              <button class="primary" @click="acceptInvite(invite)">
+                Accept invitation from team "{{invite.teamName}}"
+              </button>
+            </li>
+          </ul>
+        </div>
+
         <h2>
-          Create Team
+          Create new team
         </h2>
         <p>
           Create a new team to get started or ask someone for an invitation.
@@ -68,6 +85,17 @@
             @click="createTeam" />
           </form>
         </div>
+
+        <div v-if="store.invites.length === 0">
+          <h3>
+            Join an existing Team
+          </h3>
+          <p>
+            There are no pending invitations.
+          </p>
+        </div>
+
+
         </div>
       </div>
     </AppContent>
@@ -93,6 +121,7 @@ export default {
   data() {
     return {
       store: this.$root.$data.globalStore,
+      newTeamName: "",
     }
   },
   methods: {
@@ -105,6 +134,9 @@ export default {
         name: this.newTeamName,
       });
       return false;
+    },
+    acceptInvite(invite) {
+      this.store.acceptInvitation(invite);
     },
   },
   mounted: async function() {
@@ -145,5 +177,8 @@ export default {
 .create-team-area {
   margin: 0 auto;
   text-align: center;
+}
+.no-team-info h2, .no-team-info h3 {
+  margin-top: 2rem;
 }
 </style>

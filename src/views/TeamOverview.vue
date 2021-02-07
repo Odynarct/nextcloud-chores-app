@@ -19,6 +19,25 @@
     </li>
   </ul>
   <h3>Invitations</h3>
+  <div v-if="store.team.invites.length > 0">
+    <p>The following users are currently invited:</p>
+    <ul>
+      <li v-for="(invitee) in store.team.invites" :key="(invitee.userId)">
+        <UserBubble
+          :size="48"
+          :user="invitee.userId"
+          :displayName="invitee.userId"
+          >
+        <template #title>
+          <a href="#"
+             title="Cancel invite"
+             class="icon-close remove-member"
+             @click="removeUser(invitee.userId)" ></a>
+        </template>
+      </UserBubble>
+      </li>
+    </ul>
+  </div>
   <div>
     <form>
       <input class="no-close"
@@ -52,7 +71,11 @@ export default {
   },
   methods: {
     inviteUser() {
-      console.log(`invite: ${this.inviteUsername}`);
+      this.store.createUserInvitation(this.inviteUsername)
+        .then(() => {
+          this.inviteUsername = "";
+        }
+      );
       return false;
     },
     removeUser(username) {

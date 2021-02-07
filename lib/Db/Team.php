@@ -11,6 +11,7 @@ class Team extends Entity implements JsonSerializable {
     protected $ownerUserId;
     protected $content;
     protected $members;
+    protected $invites;
 
     public function __construct() {
         $this->addType('id', 'integer');
@@ -22,6 +23,7 @@ class Team extends Entity implements JsonSerializable {
             'name' => $this->teamName,
             'owner' => $this->ownerUserId,
             'members' => $this->members,
+            'invites' => $this->invites,
         ];
     }
 }

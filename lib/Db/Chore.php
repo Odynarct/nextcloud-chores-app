@@ -45,6 +45,22 @@ class Chore extends Entity implements JsonSerializable {
     return Schedule::parseSchedule($this->repeat);
   }
 
+  public function updateFromJson(array $props) {
+      $allowedProperties = [
+        "name" => "setName",
+        "assignee" => "setAssigneeUid",
+        "points" => "setPoints",
+        "due" => "setDue",
+        "repeat" => "setRepeat",
+      ];
+      foreach ($allowedProperties as $propName => $setter) {
+        if (array_key_exists($propName, $props)) {
+          error_log("$setter (" . $props[$propName] . ")");
+          $this->$setter($props[$propName]);
+        }
+      }
+  }
+
   public function jsonSerialize() {
     return [
       'id' => $this->id,

@@ -1,10 +1,26 @@
 <template>
 <div class="chore-details" v-if="editChore">
 <AppSidebar
-  :title="editChore.name"
+  :title.sync="editChore.name"
   :title-editable="true"
   >
 <div class="sidebar-details-content">
+
+<div class="sidebar-entry">
+  <div class="sidebar-entry-label">
+    Effort:
+  </div>
+  <div class="sidebar-entry-field">
+    <select v-model="editChore.points">
+    <option value="1">1 point</option>
+    <option value="2">2 points</option>
+    <option value="3">3 points</option>
+    <option value="4">4 points</option>
+    <option value="5">5 points</option>
+    <option value="6">6 points</option>
+    </select>
+  </div>
+</div>
 
 <div class="sidebar-entry">
   <div class="sidebar-entry-label">
@@ -21,6 +37,7 @@
   </div>
   <div class="sidebar-entry-field">
     <input v-model="editChore['isRepeating']" type="checkbox" name="isrepeat">
+    {{repeatScheduleText}}
   </div>
 </div>
 
@@ -63,13 +80,14 @@
   <div class="sidebar-entry-label">
   </div>
   <div class="sidebar-entry-field">
-    <input v-model="editChore['isRepeating']" type="checkbox" name="isrepeat">
+    <input v-model="editChore['isConstrained']" type="checkbox"
+    name="isConstrained">
     {{constraintText}}
   </div>
 </div>
 
 <div>
-  <button class="primary" :disabled="!modified">
+  <button class="primary" :disabled="!modified" @click="save()">
     Save changes
   </button>
 </div>
@@ -112,13 +130,7 @@ export default {
   },
   watch: {
     chore() {
-      if (this.editChore && this.editChore.id === this.chore.id) {
-        return
-      }
-      const clone = JSON.parse(JSON.stringify(this.chore));
-      clone.isRepeating = !this.chore.repeat.match(/^s:/);
-      clone.schedule = this.chore.repeat.split(":").slice(0,2).join(":");
-      Object.assign(this.editChore, clone);
+      this.copyData();
     },
   },
   data() {
@@ -129,28 +141,57 @@ export default {
         isRepeating: false,
         schedule: "s:0:-",
         due: new Date(),
+        isConstrained: false,
       },
     }
   },
   mounted() {
+    this.copyData();
+  },
+  methods: {
+    copyData() {
+      if (this.editChore && this.editChore.id === this.chore.id) {
+        return
+      }
+      const clone = JSON.parse(JSON.stringify(this.chore));
+      clone.isRepeating = !this.chore.repeat.match(/^s:/);
+      clone.schedule = this.chore.repeat.split(":").slice(0,2).join(":");
+      Object.assign(this.editChore, clone);
+    },
+    save() {
+      const updatedChore = {
+        id: this.editChore.id,
+        name: this.editChore.name,
+        due: this.editChore.due,
+        points: this.editChore.points,
+        repeat: this.repeatScheduleText,
+      };
+      this.store.saveChoresData(updatedChore);
+    },
   },
   computed: {
     chore: function() {
-      return this.store.choreById(this.$props.choreId);
+      const chore = this.store.choreById(this.$props.choreId);
+      return chore || {repeat:'', due: new Date(), id:-1};
     },
     due: {
       get() {
-      console.log("get()", this.editChore);
         return new Date(this.editChore.due);
       },
       set(value) {
-      console.log("set()", value);
         this.editChore.due = value.toISOString();
       },
     },
+    repeatScheduleText() {
+      const constraint = this.editChore.isConstrained ? this.constraintInt : '-';
+      return this.editChore.schedule + ':' + constraint;
+    },
     modified: function() {
-      console.log("compare", this.chore.repeat ,`${this.editChore.schedule}:-`);
-      return this.chore.repeat !== `${this.editChore.schedule}:-`;
+      return (this.chore.name !== this.editChore.name)
+      || (this.chore.due !== this.editChore.due)
+      || (this.chore.points !== this.editChore.points)
+      || (this.chore.repeat !== this.repeatScheduleText)
+      ;
     },
     canConstrain: function() {
       const unit = this.editChore.schedule.split(':')[0];
@@ -166,6 +207,16 @@ export default {
       if (unit === 'm') {
         const dayOfMonth = this.due.getDate();
         return `always on the ${dayOfMonth}. of the month`;
+      }
+      return '-';
+    },
+    constraintInt: function() {
+      const unit = this.editChore.schedule.split(':')[0];
+      if (unit === 'w') {
+        return this.due.getDay() % 7;
+      }
+      if (unit === 'm') {
+        return this.due.getDate();
       }
       return '-';
     },

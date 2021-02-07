@@ -67,6 +67,32 @@ class APIController extends Controller {
    * @NoAdminRequired
    * @NoCSRFRequired
    */
+  public function patchChore(int $teamId, int $choreId) {
+    try {
+      $team = $this->checkAccess($this->userId, $teamId);
+      $userId = $this->userId;
+
+      // throws DoesNotExistException if chore does not belong to team:
+      $originalChore = $this->choreMapper->findById($team->id, $choreId);
+
+      $updatedChore = (array)($this->request->patch);
+      // remove unnecessary request params from JSON body:
+      unset($updatedChore["_route"]);
+      unset($updatedChore["teamId"]);
+      unset($updatedChore["choreId"]);
+
+      $originalChore->updateFromJson($updatedChore);
+      $this->choreMapper->update($originalChore);
+      return new DataResponse($originalChore, Http::STATUS_OK);
+    } catch (DoesNotExistException $e) {
+      return new DataResponse([], Http::STATUS_NOT_FOUND);;
+    }
+  }
+
+  /**
+   * @NoAdminRequired
+   * @NoCSRFRequired
+   */
   public function postChores(int $teamId) {
     try {
       $team = $this->checkAccess($this->userId, $teamId);

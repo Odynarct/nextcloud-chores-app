@@ -163,6 +163,7 @@ export default {
         schedule: "s:0:-",
         due: new Date(),
         isConstrained: false,
+        points: 1,
       },
     }
   },

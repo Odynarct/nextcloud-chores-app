@@ -8,10 +8,12 @@
 
 <div class="sidebar-entry">
   <div class="sidebar-entry-label">
-    Effort:
+    <label for="chorePoints">
+      Effort
+    </label>
   </div>
   <div class="sidebar-entry-field">
-    <select v-model="editChore.points">
+    <select v-model="editChore.points" name="chorePoints">
     <option value="1">1 point</option>
     <option value="2">2 points</option>
     <option value="3">3 points</option>
@@ -24,7 +26,7 @@
 
 <div class="sidebar-entry">
   <div class="sidebar-entry-label">
-    Due:
+    Due
   </div>
   <div class="sidebar-entry-field">
     <DatetimePicker v-model="due" />
@@ -33,23 +35,27 @@
 
 <div class="sidebar-entry">
   <div class="sidebar-entry-label">
-    Repeat:
+    Recurrence
+    <span v-if="debug" class="muted"> ({{repeatScheduleText}})</span>
   </div>
   <div class="sidebar-entry-field">
-    <input v-model="editChore['isRepeating']" type="checkbox" name="isrepeat">
-    {{repeatScheduleText}}
+    <input v-model="editChore['isRepeating']" type="checkbox"
+    name="choreIsRepeating">
+    <label for="choreIsRepeating"
+      @click="editChore.isRepeating = !editChore.isRepeating">
+      Repeat this task indefinitely
+    </label>
   </div>
-</div>
 
 <div class="sidebar-entry" v-if="editChore['isRepeating']">
   <div class="sidebar-entry-label">
-    Schedule:
+    Schedule
   </div>
   <div class="sidebar-entry-field">
     <select v-model="editChore.schedule">
     <option value="o:1">on-demand</option>
     <optgroup label="daily">
-    <option value="d:1">everyday</option>
+    <option value="d:1">every day</option>
     <option value="d:2">every 2 days</option>
     <option value="d:3">every 3 days</option>
     <option value="d:4">every 4 days</option>
@@ -63,9 +69,10 @@
     <option value="w:4">every 4 weeks</option>
     </optgroup>
     <optgroup label="monthly">
-    <option value="m:1">monthly</option>
-    <option value="m:2">2-monthly</option>
+    <option value="m:1">every month</option>
+    <option value="m:2">every 2 months</option>
     <option value="m:3">quarterly</option>
+    <option value="m:4">every 4 months</option>
     <option value="m:6">biannual</option>
     </optgroup>
     <optgroup label="yearly">
@@ -73,17 +80,15 @@
     </optgroup>
     </select>
   </div>
-</div>
-
-
-<div class="sidebar-entry" v-if="canConstrain">
-  <div class="sidebar-entry-label">
-  </div>
-  <div class="sidebar-entry-field">
+  <div class="sidebar-entry-field" v-if="canConstrain">
     <input v-model="editChore['isConstrained']" type="checkbox"
-    name="isConstrained">
-    {{constraintText}}
+    name="choreIsConstrained">
+    <label for="choreIsConstrained"
+      @click="editChore.isConstrained = !editChore.isConstrained">
+      {{constraintText}}
+    </label>
   </div>
+</div>
 </div>
 
 <div>
@@ -92,11 +97,11 @@
   </button>
 </div>
 </div>
-<div class="muted">
-edit: {{ JSON.stringify(editChore) }}
+<div v-if="debug" class="muted">
+edit: {{ JSON.stringify(editChore, null, 2) }}
 </div>
-<div class="muted">
-{{ JSON.stringify(chore) }}
+<div v-if="debug" class="muted">
+{{ JSON.stringify(chore, null, 2) }}
 </div>
 </AppSidebar>
 </div>
@@ -135,6 +140,7 @@ export default {
   },
   data() {
     return {
+      debug: false,
       store: this.$root.$data.globalStore,
       editChore: {
         name: '',
@@ -155,6 +161,7 @@ export default {
       }
       const clone = JSON.parse(JSON.stringify(this.chore));
       clone.isRepeating = !this.chore.repeat.match(/^s:/);
+      clone.isConstrained = !this.chore.repeat.match(/:-$/);
       clone.schedule = this.chore.repeat.split(":").slice(0,2).join(":");
       Object.assign(this.editChore, clone);
     },
@@ -183,6 +190,9 @@ export default {
       },
     },
     repeatScheduleText() {
+      if (this.editChore.isRepeating === false) {
+        return 's:1:-';
+      }
       const constraint = this.editChore.isConstrained ? this.constraintInt : '-';
       return this.editChore.schedule + ':' + constraint;
     },
@@ -202,11 +212,11 @@ export default {
       if (unit === 'w') {
         const weekday = this.due.getDay() % 7;
         const weekdayName = WEEKDAY_NAMES[weekday];
-        return `always on a ${weekdayName}`;
+        return `Always on a ${weekdayName}`;
       }
       if (unit === 'm') {
         const dayOfMonth = this.due.getDate();
-        return `always on the ${dayOfMonth}. of the month`;
+        return `Always on the ${dayOfMonth}. of the month`;
       }
       return '-';
     },
@@ -227,22 +237,20 @@ export default {
 
 <style>
 .sidebar-entry {
-  margin: 1rem 0;
-  display: flex;
-  flex-direction: row;
+  margin: 0.5rem 0;
 }
 .sidebar-entry-label {
-  flex-shrink: 0;
-  padding: 0.5rem;
+  font-weight: bold;
 }
 .sidebar-entry-field {
-  flex-grow: 1;
 }
 .sidebar-details-content {
-margin: 10px;
+  margin: 10px;
 }
 .muted {
-  margin-top: 15em;
-  color: #ddd;
+  color: #f0f;
+}
+input[type="checkbox"] {
+  min-height: 0;
 }
 </style>

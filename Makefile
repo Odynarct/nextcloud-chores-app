@@ -49,6 +49,12 @@ npm:
 clean:
 	rm -rf ./build ./dist
 
+.PHONY: check-appinfo
+check-appinfo:
+	mkdir -p build
+	test -f build/info.xsd || wget -O build/info.xsd https://apps.nextcloud.com/schema/apps/info.xsd
+	xmllint --schema build/info.xsd --noout appinfo/info.xml
+
 # Same as clean but also removes dependencies installed by composer, bower and
 # npm
 .PHONY: distclean
@@ -84,6 +90,13 @@ appstore:
 	find $(appstore_build_directory)/$(app_name) -iname \*.swp -delete
 	tar cvzf $(appstore_package_name).tar.gz -C $(appstore_build_directory) $(app_name)
 	rm -rf $(appstore_build_directory)/$(app_name)
+
+.PHONY: lint-php
+lint-php: composer
+	$(CURDIR)/vendor/bin/psalm
+
+.PHONY: lint
+lint: check-appinfo lint-php
 
 .PHONY: test
 test: composer

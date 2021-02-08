@@ -25,6 +25,7 @@ class APIController extends Controller {
   private $userId;
 
   private $choreMapper;
+  private $inviteMapper;
   private $memberMapper;
   private $teamMapper;
   private $userManager;
@@ -56,7 +57,7 @@ class APIController extends Controller {
       $team = $this->checkAccess($this->userId, $teamId);
       $inviteeUserId = $this->request->post['userId'];
       if (strlen($inviteeUserId) === 0) {
-        return new DataResponse(null, Http::STATUS_BAD_REQUEST);
+        return new DataResponse(["status" => "bad request"], Http::STATUS_BAD_REQUEST);
       }
       if ($this->memberMapper->teamHasMember($team->id, $inviteeUserId)) {
         return new DataResponse(["code" => "e004", "message" => "Invited user is already a member of that team"], Http::STATUS_CONFLICT);

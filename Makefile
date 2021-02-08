@@ -93,7 +93,7 @@ appstore:
 
 .PHONY: lint-php
 lint-php: composer
-	$(CURDIR)/vendor/bin/psalm
+	$(CURDIR)/vendor/bin/psalm --no-cache
 
 .PHONY: lint
 lint: check-appinfo lint-php

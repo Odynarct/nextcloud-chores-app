@@ -47,7 +47,7 @@ class Schedule {
 
   private $durationString;
 
-  protected function __construct($interval, $unit, $constraint) {
+  protected function __construct(int $interval, string $unit, string $constraint) {
     $this->interval = $interval;
     $this->unit = $unit;
     $this->constraint = Schedule::validateConstraint($unit, $constraint);
@@ -87,7 +87,7 @@ class Schedule {
     }
   }
 
-  public static function parseSchedule($scheduleDesc) {
+  public static function parseSchedule(string $scheduleDesc): Schedule {
     $parts = explode(":", $scheduleDesc, 3);
 
     return new Schedule(validateInt($parts[1], 0, 60), $parts[0], $parts[2]);
@@ -124,7 +124,7 @@ class Schedule {
 }
 
 function isint(string $s): bool {
-  return preg_match('/^\d+$/', $s);
+  return !!preg_match('/^\d+$/', $s);
 }
 function validateInt(string $s, int $min, int $max): int {
   if (!isint($s)) {

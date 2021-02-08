@@ -39,7 +39,7 @@ export default new VueRouter({
           props: {
             sidebar: (route) => {
               return {
-                choreId: parseInt(route.params.choreId),
+                choreId: route.params.choreId,
               }
             },
           },

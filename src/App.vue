@@ -2,7 +2,7 @@
   <Content app-name="chores">
     <AppNavigation v-if="store.haveTeamInfo && userHasTeam">
       <template #list>
-        <AppNavigationNew text="Add new Chore" button-class="icon-add" />
+        <AppNavigationNew text="Add new Chore" button-class="icon-add" @click="addNewChore" />
         <AppNavigationItem :title="`Team - ${store.team.name}`" :pinned="false"
         icon="icon-home" :open="false" :allow-collaps="true"
         to="/" />
@@ -137,6 +137,9 @@ export default {
     },
     acceptInvite(invite) {
       this.store.acceptInvitation(invite);
+    },
+    addNewChore() {
+      this.$router.push("/all/chore/new");
     },
   },
   mounted: async function() {

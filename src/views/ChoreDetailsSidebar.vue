@@ -140,7 +140,7 @@ export default {
   name: 'ChoreDetailsSidebar',
   props: {
     choreId: {
-      type: Number,
+      type: [String, Number],
       required: true,
     },
   },
@@ -158,6 +158,7 @@ export default {
       debug: false,
       store: this.$root.$data.globalStore,
       editChore: {
+        id: null,
         name: '',
         isRepeating: false,
         schedule: "s:0:-",
@@ -172,16 +173,20 @@ export default {
   },
   methods: {
     copyData() {
-      if (this.editChore && this.editChore.id === this.chore.id) {
+      if (this.editChore && this.chore && this.editChore.id === this.chore.id) {
         return
       }
       const clone = JSON.parse(JSON.stringify(this.chore));
       clone.isRepeating = !this.chore.repeat.match(/^s:/);
       clone.isConstrained = !this.chore.repeat.match(/:-$/);
-      clone.schedule = this.chore.repeat.split(":").slice(0,2).join(":");
+      if (clone.isRepeating) {
+        clone.schedule = this.chore.repeat.split(":").slice(0,2).join(":");
+      } else {
+        clone.schedule = 'd:1';
+      }
       Object.assign(this.editChore, clone);
     },
-    save() {
+    async save() {
       const updatedChore = {
         id: this.editChore.id,
         name: this.editChore.name,
@@ -189,13 +194,27 @@ export default {
         points: this.editChore.points,
         repeat: this.repeatScheduleText,
       };
-      this.store.saveChoresData(updatedChore);
+      const resultProm = this.store.saveChoresData(updatedChore);
+      if (this.editChore.id === -1)  {
+        const result = await resultProm;
+        this.$router.replace(`/all/chore/${result.id}`);
+      }
     },
   },
   computed: {
     chore: function() {
-      const chore = this.store.choreById(this.$props.choreId);
-      return chore || {repeat:'', due: new Date(), id:-1};
+      if (this.$props.choreId === 'new') {
+        return {
+          id: -1,
+          assignee: '',
+          name: 'New Chore Name',
+          due: new Date(),
+          points: 1,
+          repeat: 's:1:-',
+        };
+      }
+      const chore = this.store.choreById(Number(this.$props.choreId));
+      return chore || {repeat:'s:1:-', due: new Date(), id:-1};
     },
     due: {
       get() {

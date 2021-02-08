@@ -42,6 +42,13 @@ export default {
       });
   },
   saveChoresData: async function(updatedChore) {
+    if (updatedChore.id !== (-1)) {
+      return this.patchChoresData(updatedChore);
+    } else {
+      return this.postChoresData(updatedChore);
+    }
+  },
+  patchChoresData: async function(updatedChore) {
     return patch(`/team/${this.team.id}/chores/${updatedChore.id}`,
       updatedChore)
       .then(response => {
@@ -54,6 +61,23 @@ export default {
           const cloned = this.chores.slice();
           cloned[choreIndex] = updatedChore;
           this.chores = cloned;
+        }
+      });
+  },
+  postChoresData: async function(newChore) {
+    return post(`/team/${this.team.id}/chores`,
+      {chores: [newChore]})
+      .then(response => {
+        return response.json();
+      })
+      .then(postResult => {
+        const {result} = postResult;
+        if (result[0].success) {
+          const cloned = this.chores.slice();
+          newChore.id = result[0].id;
+          cloned.unshift(newChore);
+          this.chores = cloned;
+          return newChore;
         }
       });
   },

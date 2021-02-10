@@ -10,24 +10,19 @@ import ChoreDetailsSidebar from './views/ChoreDetailsSidebar.vue';
 
 import Sidebar from './components/Sidebar.vue';
 
-export default new VueRouter({
-  routes: [
-    {
-      path: '/',
-      components: {
-        default: TeamOverview,
-        sidebar: Sidebar,
-      },
-      props: true,
-      name: 'dashboard',
-    },
-    {
-      path: '/all',
+function dashboard(mode) {
+  return {
+    path: `/${mode}`,
       components: {
         default: Dashboard,
         sidebar: Sidebar,
       },
-      props: true,
+      props: {
+        default: {
+          mode,
+        },
+        sidebar: true,
+      },
       name: 'dashboard.all',
       children: [
         {
@@ -45,6 +40,22 @@ export default new VueRouter({
           },
         },
       ],
+    };
+}
+
+export default new VueRouter({
+  routes: [
+    {
+      path: '/',
+      components: {
+        default: TeamOverview,
+        sidebar: Sidebar,
+      },
+      props: true,
+      name: 'dashboard',
     },
+    dashboard('all'),
+    dashboard('overdue'),
+    dashboard('upcoming'),
   ],
 });

@@ -4,27 +4,26 @@
       <template #list>
         <AppNavigationNew text="Add new Chore" button-class="icon-add" @click="addNewChore" />
         <AppNavigationItem :title="`Team - ${store.team.name}`" :pinned="false"
-        icon="icon-home" :open="false" :allow-collaps="true"
+        icon="icon-contacts-dark" :open="false" :allow-collapse="true"
         to="/" />
         <AppNavigationItem title="All Chores" :pinned="false"
-        icon="icon-menu" :open="false" :allow-collaps="true"
+        icon="icon-menu" :open="false" :allow-collapse="true"
         to="/all" />
         <AppNavigationItem title="Overdue" :pinned="false"
-        icon="icon-error" :open="false" :allow-collaps="true"
+        icon="icon-error" :open="false" :allow-collapse="true"
         to="/overdue" >
           <AppNavigationCounter slot="counter" :highlighted="true">
             5
           </AppNavigationCounter>
         </AppNavigationItem>
         <AppNavigationItem title="Upcoming" :pinned="false"
-        icon="icon-calendar-dark" :open="false" :allow-collaps="true"
+        icon="icon-calendar-dark" :open="false" :allow-collapse="true"
         to="/upcoming" />
         <AppNavigationItem title="History" :pinned="false"
-        icon="icon-history" :open="false" :allow-collaps="true"
+        icon="icon-history" :open="false" :allow-collapse="true"
         to="/history" />
       </template>
       <template #footer>
-        <AppNavigationItem title="Members" icon="icon-contacts-dark" to="/" />
         <AppNavigationItem title="Settings" icon="icon-settings" />
       </template>
     </AppNavigation>

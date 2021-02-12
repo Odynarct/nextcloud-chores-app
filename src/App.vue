@@ -38,7 +38,7 @@
         <AppNavigationNew text="Create new team" button-class="icon-add" />
         <AppNavigationItem title="Invitations" class="active">
           <AppNavigationCounter slot="counter" :highlighted="false">
-            0
+            {{store.invites.length}}
           </AppNavigationCounter>
         </AppNavigationItem>
       </template>

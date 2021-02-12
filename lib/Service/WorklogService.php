@@ -58,10 +58,10 @@ class WorklogService {
       $this->workMapper->insert(WorklogItem::fromParams([
         "id" => $workItem["id"],
         "teamId" => $teamId,
+        "choreId" => $choreId,
         "doneTimestampDate" => $workTime,
         "submitTimestampDate" => $submitTimestamp,
         "memberUid" => $workItem["member"],
-        "name" => $chore->getName(),
         "points" => $pointsForChore,
       ]));
       $this->memberMapper->addPoints($workItem["member"], $pointsForChore);

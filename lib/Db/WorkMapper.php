@@ -26,11 +26,12 @@ class WorkMapper extends QBMapper {
   public function findAllByTeam(int $teamId): array {
     $qb = $this->db->getQueryBuilder();
 
-    $qb->select('c.*')
-       ->from($this->tableName, 'c')
+    $qb->select('w.*', 'c.name')
+       ->from($this->tableName, 'w')
        ->where(
-         $qb->expr()->eq('team_id', $qb->createNamedParameter($teamId))
+         $qb->expr()->eq('w.team_id', $qb->createNamedParameter($teamId))
        )
+       ->leftJoin('w', 'chores_chores', 'c', 'c.id = w.chore_id')
        ->orderBy('submit_timestamp', 'DESC')
        ->setMaxResults(1000)
      ;

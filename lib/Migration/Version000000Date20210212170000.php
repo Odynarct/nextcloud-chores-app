@@ -7,7 +7,7 @@
   use OCP\Migration\SimpleMigrationStep;
   use OCP\Migration\IOutput;
 
-  class Version000000Date20210118170000 extends SimpleMigrationStep {
+  class Version000000Date20210212170000 extends SimpleMigrationStep {
 
     /**
     * @param IOutput $output
@@ -50,10 +50,8 @@
           'notnull' => true,
           'default' => 0,
         ]);
-
         $members->setPrimaryKey(['team_id', 'member_user_id']);
         $members->addForeignKeyConstraint($teams, ['team_id'], ['id'], ['onUpdate' => 'CASCADE']);
-        //$members->addIndex(['user_id'], 'notestutorial_user_id_index');
 
         $chores = $schema->createTable('chores_chores');
         $chores->addColumn('id', 'integer', [
@@ -81,7 +79,6 @@
           'notnull' => true,
           'length' => 200,
         ]);
-
         $chores->setPrimaryKey(['id']);
         $chores->addForeignKeyConstraint($teams, ['team_id'], ['id'], ['onUpdate' => 'CASCADE']);
         $chores->addIndex(['team_id'], 'chores_chores_team_idx');
@@ -91,6 +88,9 @@
           'notnull' => true,
         ]);
         $worklog->addColumn('team_id', 'integer', [
+          'notnull' => true,
+        ]);
+        $worklog->addColumn('chore_id', 'integer', [
           'notnull' => true,
         ]);
         $worklog->addColumn('done_timestamp', 'datetimetz_immutable', [
@@ -103,16 +103,29 @@
           'notnull' => true,
           'length' => 200,
         ]);
-        $worklog->addColumn('name', 'string', [
-          'notnull' => true,
-          'length' => 200,
-        ]);
         $worklog->addColumn('points', 'integer', [
           'notnull' => true,
         ]);
         $worklog->setPrimaryKey(['id']);
         $worklog->addForeignKeyConstraint($teams, ['team_id'], ['id'], ['onUpdate' => 'CASCADE']);
+        $worklog->addForeignKeyConstraint($chores, ['chore_id'], ['id'], ['onUpdate' => 'CASCADE']);
         $worklog->addIndex(['team_id', 'submit_timestamp'], 'chores_worklog_team_ts_idx');
+
+        $invites = $schema->createTable('chores_invites');
+        $invites->addColumn('id', 'string', [
+          'notnull' => true,
+        ]);
+        $invites->addColumn('team_id', 'integer', [
+          'notnull' => true,
+        ]);
+        $invites->addColumn('user_id', 'string', [
+          'notnull' => true,
+          'length' => 200,
+        ]);
+        $invites->setPrimaryKey(['id']);
+        $invites->addForeignKeyConstraint($teams, ['team_id'], ['id'], ['onUpdate' => 'CASCADE']);
+        $invites->addIndex(['team_id'], 'chores_invites_team_idx');
+        $invites->addIndex(['user_id'], 'chores_invites_user_idx');
 
         return $schema;
     }

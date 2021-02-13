@@ -241,7 +241,11 @@ class APIController extends Controller {
       $team->setInvites($this->inviteMapper->findByTeam($team->id));
       return new DataResponse($team, Http::STATUS_OK);
     } catch (DoesNotExistException $e) {
-      return new DataResponse([], Http::STATUS_NO_CONTENT);;
+      if ($this->request->getParam("no_content") == "404") {
+        return new DataResponse([], Http::STATUS_NOT_FOUND);
+      } else {
+        return new DataResponse([], Http::STATUS_NO_CONTENT);
+      }
     }
   }
 

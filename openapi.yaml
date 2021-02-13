@@ -380,6 +380,26 @@ components:
              * "w:2:-" -> every two weeks
              * "w:3:1" -> every three weeks, always on Mondays
              * "m:5:22" -> every five months, always on the 22nd
+    Member:
+      required:
+        - id
+        - name
+      properties:
+        teamId:
+          type: integer
+          format: teamId
+          example: 1
+          readOnly: true
+        member:
+          type: string
+          format: userId
+          example: bob
+        displayName:
+          type: string
+          example: Robert Bobacious
+        points:
+          type: integer
+          example: 102
     Team:
       required:
         - id
@@ -403,8 +423,7 @@ components:
           uniqueItems: true
           readOnly: true
           items:
-            type: string
-            format: userId
+            $ref: "#/components/schemas/Member"
     TeamInvite:
       required:
         - teamId

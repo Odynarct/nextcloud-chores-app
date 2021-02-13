@@ -9,6 +9,7 @@ class Member extends Entity implements JsonSerializable {
 
   protected $teamId;
   protected $memberUserId;
+  protected $displayName;
   protected $points;
 
   public function __construct() {
@@ -21,6 +22,7 @@ class Member extends Entity implements JsonSerializable {
     return [
       'team_id' => $this->teamId,
       'member' => $this->memberUserId,
+      'displayName' => $this->displayName,
       'points' => $this->points,
     ];
   }

@@ -237,7 +237,14 @@ class APIController extends Controller {
   public function getTeam() {
     try {
       $team = $this->teamMapper->find($this->userId);
-      $team->setMembers($this->memberMapper->findByTeam($team->id));
+      $members = $this->memberMapper->findByTeam($team->id);
+      foreach ($members as $member) {
+        $user = $this->userManager->get($member->getMemberUserId());
+        if ($user !== null) {
+          $member->setDisplayName($user->getDisplayName());
+        }
+      }
+      $team->setMembers($members);
       $team->setInvites($this->inviteMapper->findByTeam($team->id));
       return new DataResponse($team, Http::STATUS_OK);
     } catch (DoesNotExistException $e) {

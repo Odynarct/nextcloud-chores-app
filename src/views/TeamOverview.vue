@@ -2,12 +2,16 @@
 <div>
   <h2>Team Overview - {{store.team.name}}</h2>
   <h3>Members</h3>
-  <ul>
-    <li v-for="(member) in store.team.members" :key="member.member">
+  <table>
+    <tr v-for="(member) in store.team.members" :key="member.member">
+      <td class="user-points-cell">
+        {{ member.points }} 🎈 points
+      </td>
+      <td>
       <UserBubble
         :size="48"
         :user="member.member"
-        :displayName="member.member"
+        :displayName="member.displayName"
         >
         <template #title v-if="member.member !== store.team.owner">
           <a href="#"
@@ -16,8 +20,9 @@
              @click="removeUser(member.member)" ></a>
         </template>
       </UserBubble>
-    </li>
-  </ul>
+      </td>
+    </tr>
+  </table>
   <h3>Invitations</h3>
   <div v-if="store.team.invites.length > 0">
     <p>The following users are currently invited:</p>
@@ -87,9 +92,14 @@ export default {
 </script>
 
 <style>
+.user-points-cell {
+  padding: 0 1rem;
+}
+
 .remove-member {
   height: 100%;
   display: block;
+  margin-right: .5rem;
 }
 h3 {
   font-weight: bold;

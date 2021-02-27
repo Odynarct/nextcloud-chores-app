@@ -10,6 +10,9 @@
         <th class="header-name">
           Title
         </th>
+        <th class="header-actions">
+          &nbsp;
+        </th>
         <th class="header-assignee">
           Assignee
         </th>
@@ -25,14 +28,23 @@
       </tr>
     </thead>
     <tbody>
-      <tr v-for="(chore) in chores" :key="chore.id" @click="gotoLink(chore.id)">
+      <tr v-for="(chore) in chores" :key="chore.id">
         <td class="cell-points">
-          {{chore.points}} 🎈
+          <router-link class="fill-cell" :to="getLink(chore.id)">
+            {{chore.points}} 🎈
+          </router-link>
         </td>
         <td class="cell-title">
           <router-link class="fill-cell" :to="getLink(chore.id)">
             {{chore.name}}
           </router-link>
+        </td>
+        <td class="cell-actions">
+          <Actions>
+            <ActionButton icon="icon-checkmark" @click="openConfirmModal(chore.id)" :closeAfterClick="true">Mark as done</ActionButton>
+            <ActionRouter icon="icon-details" :to="getLink(chore.id)" :closeAfterClick="true">Details</ActionRouter>
+            <ActionButton icon="icon-delete" :closeAfterClick="true">Delete chore</ActionButton>
+          </Actions>
         </td>
         <td class="cell-assignee">
           <UserBubble
@@ -54,16 +66,34 @@
       </tr>
     </tbody>
   </table>
+  <modal v-if="modalConfirmTaskDone" @close="closeConfirmModal">
+    <div class="modal__content">
+      <div class="modal-title">
+        Task done: {{ modalConfirmTaskDone.name }}
+      </div>
+      <div class="modal-body">
+        You will receive {{ modalConfirmTaskDone.points }} 🎈 points
+      </div>
+      <div class="modal-buttons">
+        <button class="" @click="closeConfirmModal">Cancel</button>
+        <button class="primary" @click="postWorkDone(modalConfirmTaskDone.id)">Confirm</button>
+      </div>
+    </div>
+  </modal>
 </div>
 </template>
 
 <script>
 
-import { UserBubble } from '@nextcloud/vue';
+import { Actions, ActionButton, ActionRouter, Modal, UserBubble } from '@nextcloud/vue';
 
 export default {
   name: 'Dashboard',
   components: {
+    Actions,
+    ActionButton,
+    ActionRouter,
+    Modal,
     UserBubble,
   },
   props: {
@@ -73,6 +103,7 @@ export default {
     return {
       store: this.$root.$data.globalStore,
       now: new Date(),
+      modalConfirmTaskDone: undefined,
     }
   },
   mounted: async function() {
@@ -161,6 +192,16 @@ export default {
       }
       return '';
     },
+    openConfirmModal(choreId) {
+      this.modalConfirmTaskDone = this.chores.find((c) => (c.id === choreId));
+    },
+    closeConfirmModal() {
+      this.modalConfirmTaskDone = undefined;
+    },
+    postWorkDone(choreId) {
+      this.store.submitWork(choreId);
+      this.closeConfirmModal();
+    },
     gotoLink(choreId) {
       this.$router.push(this.getLink(choreId));
     },
@@ -194,14 +235,17 @@ export default {
 }
 
 .chores-list td {
-  cursor: pointer;
 }
 
 .chores-list .fill-cell {
+  //overflow: ellipsis;
+  //padding-top: 6px;
+  //padding-bottom: 6px;
+  //background-color: red;
   display: block;
-  overflow: ellipsis;
-  padding-top: 6px;
-  padding-bottom: 6px;
+  height: auto;
+  height: 3rem;
+  width: 100%;
 }
 
 .chores-list .cell-repeat{
@@ -219,4 +263,22 @@ export default {
   padding: 6px;
   border-bottom: 1px solid var(--color-border-dark);
 }
+
+.modal__content {
+  width: 20rem;
+  margin: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-title {
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.modal-buttons {
+  margin-top: 2rem;
+  text-align: right;
+}
+
 </style>

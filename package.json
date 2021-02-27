@@ -10,6 +10,7 @@
     "lint": "vue-cli-service lint"
   },
   "dependencies": {
+    "@lukeed/uuid": "^2.0.0",
     "@nextcloud/vue": "^3.5.4",
     "core-js": "^3.6.5",
     "vue": "^2.6.11",

@@ -1,4 +1,6 @@
+import { getCurrentUser } from '@nextcloud/auth';
 import { generateUrl } from '@nextcloud/router';
+import { v4 as uuid } from '@lukeed/uuid';
 
 const API_BASE = '/apps/chores/api/v1.0';
 
@@ -80,6 +82,24 @@ export default {
           return newChore;
         }
       });
+  },
+  submitWork: async function(choreId) {
+    console.log(`done: ${choreId}`);
+    const workUuid = uuid();
+    return post(`/team/${this.team.id}/work`,
+      {work: [
+        {
+          id: workUuid,
+          work_time: new Date(),
+          chore_id: choreId,
+          member: getCurrentUser().uid,
+        },
+      ]})
+      .then(() => {
+        this.loadTeamData();
+        this.loadChoresData();
+      })
+    ;
   },
 
   createNewTeam: async function(team) {

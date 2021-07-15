@@ -12,7 +12,7 @@
     <category>organization</category>
     <bugs>https://todo.sr.ht/~cypheon/nc-chores</bugs>
     <dependencies>
-        <nextcloud min-version="20" max-version="21"/>
+        <nextcloud min-version="20" max-version="22"/>
     </dependencies>
     <navigations>
         <navigation>

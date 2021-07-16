@@ -3,6 +3,7 @@
 <AppSidebar
   :title.sync="editChore.name"
   :title-editable="true"
+  @close="closeSideBar()"
   >
 <div class="sidebar-details-content">
 
@@ -143,6 +144,10 @@ export default {
       type: [String, Number],
       required: true,
     },
+    mode: {
+      type: String,
+      required: true,
+    },
   },
   components: {
     AppSidebar,
@@ -197,8 +202,11 @@ export default {
       const resultProm = this.store.saveChoresData(updatedChore);
       if (this.editChore.id === -1)  {
         const result = await resultProm;
-        this.$router.replace(`/all/chore/${result.id}`);
+        this.$router.replace(`/${this.$props.mode}/chore/${result.id}`);
       }
+    },
+    closeSideBar() {
+      this.$router.replace(`/${this.$props.mode}`);
     },
   },
   computed: {

@@ -21,9 +21,8 @@ function dashboard(mode) {
         default: {
           mode,
         },
-        sidebar: true,
       },
-      name: 'dashboard.all',
+      name: `dashboard.${mode}`,
       children: [
         {
           path: 'chore/:choreId',
@@ -35,6 +34,7 @@ function dashboard(mode) {
             sidebar: (route) => {
               return {
                 choreId: route.params.choreId,
+                mode,
               }
             },
           },

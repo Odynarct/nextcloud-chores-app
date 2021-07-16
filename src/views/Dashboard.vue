@@ -86,6 +86,7 @@
 <script>
 
 import { Actions, ActionButton, ActionRouter, Modal, UserBubble } from '@nextcloud/vue';
+import { calcDue, daysUntilDueDate } from '../logic';
 
 export default {
   name: 'Dashboard',
@@ -126,7 +127,7 @@ export default {
             result.push(chore)
           }
         } else if (mode === 'upcoming') {
-          if (this.daysUntilDueDate(chore, this.now) <= 2) {
+          if (daysUntilDueDate(chore, this.now) <= 2) {
             result.push(chore)
           }
         } else {
@@ -138,39 +139,12 @@ export default {
     formatDueDateAbsolute(chore) {
       return chore.due;
     },
-    daysUntilDueDate(chore, now) {
-      const MILLIS_PER_DAY = (3600 * 1000 * 24);
-      const diff = new Date(chore.due) - now;
-      return Math.round(diff / MILLIS_PER_DAY);
-    },
-    calcDue(chore) {
-      const days = this.daysUntilDueDate(chore, this.now);
-      if (chore.repeat.startsWith('o:')) {
-        return ['on-demand', false];
-      }
-      if (days === -1) {
-        return ['yesterday', true];
-      }
-      if (days === 0) {
-        return ['today', false];
-      }
-      if (days === 1) {
-        return ['tomorrow', false];
-      }
-      if (days < (-1)) {
-        return [`${-days} days ago`, true];
-      }
-      if (days > 1) {
-        return [`in ${days} days`, false];
-      }
-      return ['', false];
-    },
     formatDueDateRelative(chore) {
-      const [msg, ] = this.calcDue(chore);
+      const [msg, ] = calcDue(chore, this.now);
       return msg;
     },
     isOverdue(chore) {
-      const [, overdue] = this.calcDue(chore);
+      const [, overdue] = calcDue(chore, this.now);
       return overdue;
     },
     formatRepeat(repeat) {

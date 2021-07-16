@@ -58,7 +58,6 @@ export default {
       })
       .then(updatedChore => {
         const choreIndex = this.chores.findIndex(c => c.id === updatedChore.id);
-        console.log(`update chores: ${choreIndex}`, updatedChore);
         if (choreIndex !== -1) {
           const cloned = this.chores.slice();
           cloned[choreIndex] = updatedChore;
@@ -84,7 +83,6 @@ export default {
       });
   },
   submitWork: async function(choreId) {
-    console.log(`done: ${choreId}`);
     const workUuid = uuid();
     return post(`/team/${this.team.id}/work`,
       {work: [

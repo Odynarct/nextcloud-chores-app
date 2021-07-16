@@ -84,7 +84,7 @@ export default {
       return false;
     },
     removeUser(username) {
-      console.log(`remove: ${username}`);
+      console.log(`NOT IMPLEMENTED: remove user from team: ${username}`);
       return false;
     },
   },

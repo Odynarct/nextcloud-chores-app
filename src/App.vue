@@ -128,7 +128,6 @@ export default {
       if (!this.newTeamName || this.newTeamName === '') {
         return false;
       }
-      console.log(`create team: ${this.newTeamName}`);
       this.store.createNewTeam({
         name: this.newTeamName,
       });

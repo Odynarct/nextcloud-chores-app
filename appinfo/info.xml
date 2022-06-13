@@ -3,14 +3,21 @@
       xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
     <id>chores</id>
     <name>Chores</name>
-    <summary>Chores</summary>
-    <description><![CDATA[Chores]]></description>
+    <summary>Track chores and receive points for doing them!</summary>
+    <description><![CDATA[Track chores and receive points for doing them!
+
+Create a team and invite other Nextcloud users from the same server, the total
+points for each member are tracked.
+
+Chores can be set to automatically repeat based on a schedule.
+]]></description>
     <version>0.0.1</version>
     <licence>agpl</licence>
     <author mail="johann+ncdev@sinyax.net" >Johann Rudloff</author>
     <namespace>Chores</namespace>
     <category>organization</category>
     <bugs>https://todo.sr.ht/~cypheon/nc-chores</bugs>
+    <screenshot>https://neo.sinyax.net/cdn/chores_screenshot_1.png</screenshot>
     <dependencies>
         <nextcloud min-version="20" max-version="24"/>
     </dependencies>

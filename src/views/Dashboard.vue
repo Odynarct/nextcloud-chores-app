@@ -50,7 +50,7 @@
           <NcUserBubble
             :size="36"
             :user="chore.assignee"
-            :displayName="chore.assignee"
+            :displayName="getUserDisplayName(chore.assignee)"
           />
         </td>
         <td class="cell-due">
@@ -175,6 +175,9 @@ export default {
     postWorkDone(choreId) {
       this.store.submitWork(choreId);
       this.closeConfirmModal();
+    },
+    getUserDisplayName(username) {
+      return this.store.mapUserName(username);
     },
     gotoLink(choreId) {
       this.$router.push(this.getLink(choreId));

@@ -31,6 +31,7 @@ export default {
     id: null,
     name: 'unknown',
     invites: [],
+    membersNameMap: {},
   },
   invites: [],
   haveTeamInfo: false,
@@ -115,6 +116,10 @@ export default {
       .then(async(response) => {
         if (response.status === 200) {
           this.team = await response.json();
+          this.team.membersNameMap = {};
+          this.team.members.forEach(m => {
+            this.team.membersNameMap[m.member] = m.displayName;
+          });
           this.haveTeamInfo = true;
         } else if (response.status === 204){
           this.team = null;
@@ -122,6 +127,11 @@ export default {
           this.getOwnInvitations();
         }
       });
+  },
+
+  mapUserName: function(username) {
+    const displayName = this.team.membersNameMap[username];
+    return displayName || username;
   },
 
   choreById: function(choreId) {

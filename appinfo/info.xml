@@ -11,7 +11,7 @@ points for each member are tracked.
 
 Chores can be set to automatically repeat based on a schedule.
 ]]></description>
-    <version>0.0.2</version>
+    <version>0.0.3</version>
     <licence>agpl</licence>
     <author mail="johann+ncdev@sinyax.net" >Johann Rudloff</author>
     <namespace>Chores</namespace>
@@ -21,7 +21,7 @@ Chores can be set to automatically repeat based on a schedule.
     <repository type="git">https://git.sr.ht/~cypheon/nextcloud-chores-app</repository>
     <screenshot>https://neo.sinyax.net/cdn/chores_screenshot_1.png</screenshot>
     <dependencies>
-        <nextcloud min-version="20" max-version="26"/>
+        <nextcloud min-version="25" max-version="26"/>
     </dependencies>
     <navigations>
         <navigation>

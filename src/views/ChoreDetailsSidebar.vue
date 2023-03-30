@@ -1,6 +1,6 @@
 <template>
 <div class="chore-details" v-if="editChore">
-<AppSidebar
+<NcAppSidebar
   :title.sync="editChore.name"
   :title-editable="true"
   @close="closeSideBar()"
@@ -30,7 +30,7 @@
     Due
   </div>
   <div class="sidebar-entry-field">
-    <DatetimePicker v-model="due" />
+    <NcDatetimePicker v-model="due" />
   </div>
   <span v-if="debug" class="muted">{{editChore.due}}</span>
 </div>
@@ -105,13 +105,13 @@ edit: {{ JSON.stringify(editChore, null, 2) }}
 <div v-if="debug" class="muted">
 {{ JSON.stringify(chore, null, 2) }}
 </div>
-</AppSidebar>
+</NcAppSidebar>
 </div>
 </template>
 
 <script>
 
-import { AppSidebar, DatetimePicker } from '@nextcloud/vue';
+import { NcAppSidebar, NcDatetimePicker } from '@nextcloud/vue';
 
 const WEEKDAY_NAMES = [
   'Sunday',
@@ -150,8 +150,8 @@ export default {
     },
   },
   components: {
-    AppSidebar,
-    DatetimePicker,
+    NcAppSidebar,
+    NcDatetimePicker,
   },
   watch: {
     chore() {

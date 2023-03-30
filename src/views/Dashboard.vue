@@ -40,14 +40,14 @@
           </router-link>
         </td>
         <td class="cell-actions">
-          <Actions>
-            <ActionButton icon="icon-checkmark" @click="openConfirmModal(chore.id)" :closeAfterClick="true">Mark as done</ActionButton>
-            <ActionRouter icon="icon-details" :to="getLink(chore.id)" :closeAfterClick="true">Details</ActionRouter>
-            <ActionButton icon="icon-delete" :closeAfterClick="true">Delete chore</ActionButton>
-          </Actions>
+          <NcActions>
+            <NcActionButton icon="icon-checkmark" @click="openConfirmModal(chore.id)" :closeAfterClick="true">Mark as done</NcActionButton>
+            <NcActionRouter icon="icon-details" :to="getLink(chore.id)" :closeAfterClick="true">Details</NcActionRouter>
+            <NcActionButton icon="icon-delete" :closeAfterClick="true">Delete chore</NcActionButton>
+          </NcActions>
         </td>
         <td class="cell-assignee">
-          <UserBubble
+          <NcUserBubble
             :size="36"
             :user="chore.assignee"
             :displayName="chore.assignee"
@@ -66,7 +66,7 @@
       </tr>
     </tbody>
   </table>
-  <modal v-if="modalConfirmTaskDone" @close="closeConfirmModal">
+  <NcModal v-if="modalConfirmTaskDone" @close="closeConfirmModal">
     <div class="modal__content">
       <div class="modal-title">
         Task done: {{ modalConfirmTaskDone.name }}
@@ -79,23 +79,23 @@
         <button class="primary" @click="postWorkDone(modalConfirmTaskDone.id)">Confirm</button>
       </div>
     </div>
-  </modal>
+  </NcModal>
 </div>
 </template>
 
 <script>
 
-import { Actions, ActionButton, ActionRouter, Modal, UserBubble } from '@nextcloud/vue';
+import { NcActions, NcActionButton, NcActionRouter, NcModal, NcUserBubble } from '@nextcloud/vue';
 import { calcDue, daysUntilDueDate } from '../logic';
 
 export default {
   name: 'Dashboard',
   components: {
-    Actions,
-    ActionButton,
-    ActionRouter,
-    Modal,
-    UserBubble,
+    NcActions,
+    NcActionButton,
+    NcActionRouter,
+    NcModal,
+    NcUserBubble,
   },
   props: {
     mode: String,

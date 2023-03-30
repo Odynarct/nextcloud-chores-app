@@ -1,52 +1,52 @@
 <template>
-  <Content app-name="chores">
-    <AppNavigation v-if="store.haveTeamInfo && userHasTeam">
+  <NcContent app-name="chores">
+    <NcAppNavigation v-if="store.haveTeamInfo && userHasTeam">
       <template #list>
-        <AppNavigationNew text="Add new Chore" button-class="icon-add" @click="addNewChore" />
-        <AppNavigationItem :title="`Team - ${store.team.name}`" :pinned="false"
+        <NcAppNavigationNew text="Add new Chore" button-class="icon-add" @click="addNewChore" />
+        <NcAppNavigationItem :title="`Team - ${store.team.name}`" :pinned="false"
         icon="icon-contacts-dark" :open="false" :allow-collapse="true"
         to="/" />
-        <AppNavigationItem title="All Chores" :pinned="false"
+        <NcAppNavigationItem title="All Chores" :pinned="false"
         icon="icon-menu" :open="false" :allow-collapse="true"
         to="/all" />
-        <AppNavigationItem title="Overdue" :pinned="false"
+        <NcAppNavigationItem title="Overdue" :pinned="false"
         icon="icon-error" :open="false" :allow-collapse="true"
         to="/overdue" >
           <CounterBubble slot="counter" :highlighted="true" v-show="overdueChoresCount > 0">
             {{overdueChoresCount}}
           </CounterBubble>
-        </AppNavigationItem>
-        <AppNavigationItem title="Upcoming" :pinned="false"
+        </NcAppNavigationItem>
+        <NcAppNavigationItem title="Upcoming" :pinned="false"
         icon="icon-calendar-dark" :open="false" :allow-collapse="true"
         to="/upcoming" />
-        <AppNavigationItem title="History" :pinned="false"
+        <NcAppNavigationItem title="History" :pinned="false"
         icon="icon-history" :open="false" :allow-collapse="true"
         to="/history" />
       </template>
       <template #footer>
-        <AppNavigationItem title="Settings" icon="icon-settings" />
+        <NcAppNavigationItem title="Settings" icon="icon-settings" />
       </template>
-    </AppNavigation>
-    <AppContent v-if="store.haveTeamInfo && userHasTeam">
+    </NcAppNavigation>
+    <NcAppContent v-if="store.haveTeamInfo && userHasTeam">
       <div class="app-body">
         <router-view></router-view>
       </div>
-    </AppContent>
+    </NcAppContent>
 
-    <AppNavigation v-if="store.haveTeamInfo && !userHasTeam">
+    <NcAppNavigation v-if="store.haveTeamInfo && !userHasTeam">
       <template #list>
-        <AppNavigationNew text="Create new team" button-class="icon-add" />
-        <AppNavigationItem title="Invitations" class="active">
+        <NcAppNavigationNew text="Create new team" button-class="icon-add" />
+        <NcAppNavigationItem title="Invitations" class="active">
           <CounterBubble slot="counter" :highlighted="false">
             {{store.invites.length}}
           </CounterBubble>
-        </AppNavigationItem>
+        </NcAppNavigationItem>
       </template>
       <template #footer>
-        <AppNavigationItem title="Settings" icon="icon-settings" />
+        <NcAppNavigationItem title="Settings" icon="icon-settings" />
       </template>
-    </AppNavigation>
-    <AppContent v-if="store.haveTeamInfo && !userHasTeam">
+    </NcAppNavigation>
+    <NcAppContent v-if="store.haveTeamInfo && !userHasTeam">
       <div class="app-body no-team-info">
         <div class="icon-no-team" role="img"></div>
         <div class="create-team-area">
@@ -97,27 +97,25 @@
 
         </div>
       </div>
-    </AppContent>
+    </NcAppContent>
     <router-view name="sidebar" :visible="true" />
-  </Content>
+  </NcContent>
 </template>
 
 <script>
-import { Content } from '@nextcloud/vue'
-import AppContent from '@nextcloud/vue/dist/Components/AppContent'
-import CounterBubble from '@nextcloud/vue/dist/Components/CounterBubble'
-import { AppNavigation, AppNavigationItem, AppNavigationNew } from '@nextcloud/vue'
+import { NcContent } from '@nextcloud/vue'
+import NcAppContent from '@nextcloud/vue/dist/Components/NcAppContent'
+import { NcAppNavigation, NcAppNavigationItem, NcAppNavigationNew } from '@nextcloud/vue'
 import { isOverdue } from './logic';
 
 export default {
   name: 'App',
   components: {
-    AppContent,
-    AppNavigation,
-    AppNavigationItem,
-    AppNavigationNew,
-    Content,
-    CounterBubble,
+    NcAppContent,
+    NcAppNavigation,
+    NcAppNavigationItem,
+    NcAppNavigationNew,
+    NcContent,
   },
   data() {
     return {

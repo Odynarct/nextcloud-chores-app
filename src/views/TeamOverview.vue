@@ -8,7 +8,7 @@
         {{ member.points }} 🎈 points
       </td>
       <td>
-      <UserBubble
+      <NcUserBubble
         :size="48"
         :user="member.member"
         :displayName="member.displayName"
@@ -19,7 +19,7 @@
              class="icon-close remove-member"
              @click="removeUser(member.member)" ></a>
         </template>
-      </UserBubble>
+      </NcUserBubble>
       </td>
     </tr>
   </table>
@@ -28,7 +28,7 @@
     <p>The following users are currently invited:</p>
     <ul>
       <li v-for="(invitee) in store.team.invites" :key="(invitee.userId)">
-        <UserBubble
+        <NcUserBubble
           :size="48"
           :user="invitee.userId"
           :displayName="invitee.userId"
@@ -39,7 +39,7 @@
              class="icon-close remove-member"
              @click="removeUser(invitee.userId)" ></a>
         </template>
-      </UserBubble>
+      </NcUserBubble>
       </li>
     </ul>
   </div>
@@ -58,12 +58,12 @@
 
 <script>
 
-import { UserBubble } from '@nextcloud/vue';
+import { NcUserBubble } from '@nextcloud/vue';
 
 export default {
   name: 'TeamOverview',
   components: {
-    UserBubble,
+    NcUserBubble,
   },
   data() {
     return {

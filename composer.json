@@ -12,6 +12,6 @@
         "phpunit/phpunit": "^8",
         "phan/phan": "^4.0",
         "vimeo/psalm": "^4.4",
-        "christophwurst/nextcloud": "^20.0"
+        "nextcloud/ocp": "^25.0"
     }
 }

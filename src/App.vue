@@ -19,9 +19,6 @@
         <NcAppNavigationItem title="Upcoming" :pinned="false"
         icon="icon-calendar-dark" :open="false" :allow-collapse="true"
         to="/upcoming" />
-        <NcAppNavigationItem title="History" :pinned="false"
-        icon="icon-history" :open="false" :allow-collapse="true"
-        to="/history" />
       </template>
     </NcAppNavigation>
     <NcAppContent v-if="store.haveTeamInfo && userHasTeam">

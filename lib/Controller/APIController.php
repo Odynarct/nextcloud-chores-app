@@ -162,6 +162,25 @@ class APIController extends Controller {
    * @NoAdminRequired
    * @NoCSRFRequired
    */
+  public function deleteChore(int $teamId, int $choreId) {
+    try {
+      $team = $this->checkAccess($this->userId, $teamId);
+      $userId = $this->userId;
+
+      // throws DoesNotExistException if chore does not belong to team:
+      $chore = $this->choreMapper->findById($team->id, $choreId);
+
+      $this->choreMapper->markDeleted($chore->id);
+      return new DataResponse([], Http::STATUS_NO_CONTENT);
+    } catch (DoesNotExistException $e) {
+      return new DataResponse([], Http::STATUS_NOT_FOUND);;
+    }
+  }
+
+  /**
+   * @NoAdminRequired
+   * @NoCSRFRequired
+   */
   public function postChores(int $teamId) {
     try {
       $team = $this->checkAccess($this->userId, $teamId);

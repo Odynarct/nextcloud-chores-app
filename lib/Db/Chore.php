@@ -15,12 +15,14 @@ class Chore extends Entity implements JsonSerializable {
   protected $points;
   protected $due;
   protected $repeat;
+  protected $deleted;
 
   public function __construct() {
     $this->addType('id', 'integer');
     $this->addType('teamId', 'integer');
     $this->addType('points', 'integer');
     $this->addType('due', 'datetimetz_immutable');
+    $this->addType('deleted', 'bool');
   }
 
   public function getDue(): string {

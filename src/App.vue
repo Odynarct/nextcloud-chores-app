@@ -94,9 +94,11 @@
 </template>
 
 <script>
-import { NcContent } from '@nextcloud/vue'
-import NcAppContent from '@nextcloud/vue/dist/Components/NcAppContent'
-import { NcAppNavigation, NcAppNavigationItem, NcAppNavigationNew } from '@nextcloud/vue'
+import NcContent from '@nextcloud/vue/dist/Components/NcContent';
+import NcAppContent from '@nextcloud/vue/dist/Components/NcAppContent';
+import NcAppNavigation from '@nextcloud/vue/dist/Components/NcAppNavigation';
+import NcAppNavigationItem from '@nextcloud/vue/dist/Components/NcAppNavigationItem';
+import NcAppNavigationNew from '@nextcloud/vue/dist/Components/NcAppNavigationNew';
 import { isOverdue } from './logic';
 
 export default {

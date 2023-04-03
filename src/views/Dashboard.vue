@@ -85,7 +85,11 @@
 
 <script>
 
-import { NcActions, NcActionButton, NcActionRouter, NcModal, NcUserBubble } from '@nextcloud/vue';
+import NcActions from '@nextcloud/vue/dist/Components/NcActions';
+import NcActionButton from '@nextcloud/vue/dist/Components/NcActionButton';
+import NcActionRouter from '@nextcloud/vue/dist/Components/NcActionRouter';
+import NcModal from '@nextcloud/vue/dist/Components/NcModal';
+import NcUserBubble from '@nextcloud/vue/dist/Components/NcUserBubble';
 import { calcDue, daysUntilDueDate } from '../logic';
 
 export default {

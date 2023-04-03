@@ -58,7 +58,7 @@
 
 <script>
 
-import { NcUserBubble } from '@nextcloud/vue';
+import NcUserBubble from '@nextcloud/vue/dist/Components/NcUserBubble';
 
 export default {
   name: 'TeamOverview',

@@ -111,7 +111,8 @@ edit: {{ JSON.stringify(editChore, null, 2) }}
 
 <script>
 
-import { NcAppSidebar, NcDatetimePicker } from '@nextcloud/vue';
+import NcAppSidebar from '@nextcloud/vue/dist/Components/NcAppSidebar';
+import NcDatetimePicker from '@nextcloud/vue/dist/Components/NcDatetimePicker';
 
 const WEEKDAY_NAMES = [
   'Sunday',

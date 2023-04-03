@@ -22,6 +22,9 @@ class ChoreMapper extends QBMapper {
        ->andWhere(
          $qb->expr()->eq('id', $qb->createNamedParameter($choreId))
        )
+       ->andWhere(
+         'deleted = false'
+       )
        ;
 
     return $this->findEntity($qb);

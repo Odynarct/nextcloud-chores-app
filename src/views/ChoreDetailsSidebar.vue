@@ -223,6 +223,9 @@ export default {
         };
       }
       const chore = this.store.choreById(Number(this.$props.choreId));
+      if (chore === undefined) {
+        this.closeSideBar();
+      }
       return chore || {repeat:'s:1:-', due: new Date(), id:-1};
     },
     due: {

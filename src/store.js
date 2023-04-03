@@ -24,6 +24,9 @@ function post(url, data) {
 function patch(url, data) {
   return send(url, data, 'PATCH');
 }
+function delete_(url) {
+  return send(url, undefined, 'DELETE');
+}
 
 export default {
   chores: [],
@@ -62,6 +65,17 @@ export default {
         if (choreIndex !== -1) {
           const cloned = this.chores.slice();
           cloned[choreIndex] = updatedChore;
+          this.chores = cloned;
+        }
+      });
+  },
+  deleteChore: async function(choreId) {
+    return delete_(`/team/${this.team.id}/chores/${choreId}`)
+      .then(() => {
+        const choreIndex = this.chores.findIndex(c => c.id === choreId);
+        if (choreIndex !== -1) {
+          const cloned = this.chores.slice();
+          cloned.splice(choreIndex, 1);
           this.chores = cloned;
         }
       });

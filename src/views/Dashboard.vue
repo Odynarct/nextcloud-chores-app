@@ -246,7 +246,6 @@ export default {
 }
 
 .modal__content {
-  width: 20rem;
   margin: 2rem;
   display: flex;
   flex-direction: column;

@@ -225,15 +225,18 @@ export default {
 .chores-list .header-points, .chores-list .cell-points  {
   width: 4rem;
 }
-.chores-list .header-name, .chores-list .cell-name  {
+.chores-list .header-name, .chores-list .cell-title  {
   min-width: 4rem;
   max-width: 100%;
+}
+.chores-list .header-actions, .chores-list .cell-actions  {
+  max-width: 2rem;
 }
 .chores-list .header-assignee, .chores-list .cell-assignee  {
   max-width: 4rem;
 }
 .chores-list .header-due, .chores-list .cell-due {
-  max-width: 3rem;
+  width: 4rem;
 }
 
 .chores-list .cell-points {

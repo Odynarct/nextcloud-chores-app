@@ -237,6 +237,7 @@ class APIController extends Controller {
     $team = Team::fromParams([
       "teamName" => $this->request->post["name"],
       "ownerUserId" => $this->userId,
+      "content" => "",
     ]);
     $team = $this->teamMapper->insert($team);
     $founderMember = Member::fromParams([

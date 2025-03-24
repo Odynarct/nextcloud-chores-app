@@ -14,14 +14,6 @@ This requires the following things to be present:
 * tar: for building the archive
 
 
-## Publish to App Store
-
-First get an account for the [App Store](http://apps.nextcloud.com/) then run:
-
-    make && make appstore
-
-The archive is located in build/artifacts/appstore and can then be uploaded to the App Store.
-
 ## Running tests
 You can use the provided Makefile to run all tests by using:
 
@@ -62,3 +54,11 @@ npm run serve
 ```
 npm run lint
 ```
+
+# Publish a Release to App Store
+
+    tools/release.sh
+
+This script will output a URL for the `tar.gz` file and the signature in the
+correct format for copy-pasting into
+https://apps.nextcloud.com/developer/apps/releases/new

@@ -27,8 +27,8 @@ class WorklogItem extends Entity implements JsonSerializable {
     $this->addType('points', 'integer');
   }
 
-  public function getSubmitTimestamp(): string {
-    return $this->getSubmitTimestampDate()->format("c");
+  public function getSubmitTimestamp(): DateTimeImmutable {
+    return $this->submitTimestamp;
   }
 
   public function setSubmitTimestamp(string $submitTimestampStr) {
@@ -45,8 +45,8 @@ class WorklogItem extends Entity implements JsonSerializable {
     $this->markFieldUpdated("submitTimestamp");
   }
 
-  public function getDoneTimestamp(): string {
-    return $this->getDoneTimestampDate()->format("c");
+  public function getDoneTimestamp(): DateTimeImmutable {
+    return $this->doneTimestamp;
   }
 
   public function setDoneTimestamp(string $doneTimestampStr) {
@@ -68,8 +68,8 @@ class WorklogItem extends Entity implements JsonSerializable {
     return [
       'id' => $this->id,
       'member' => $this->memberUid,
-      'work_time' => $this->getDoneTimestamp(),
-      'submit_time' => $this->getSubmitTimestamp(),
+      'work_time' => $this->getDoneTimestamp()->format("c"),
+      'submit_time' => $this->getSubmitTimestamp()->format("c"),
       'name' => $this->name,
       'points' => $this->points,
     ];

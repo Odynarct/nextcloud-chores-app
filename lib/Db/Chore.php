@@ -25,8 +25,8 @@ class Chore extends Entity implements JsonSerializable {
     $this->addType('deleted', 'bool');
   }
 
-  public function getDue(): string {
-    return $this->getDueDate()->format("c");
+  public function getDue(): \DateTimeImmutable {
+    return $this->due;
   }
 
   public function setDue(string $due) {
@@ -69,7 +69,7 @@ class Chore extends Entity implements JsonSerializable {
       'name' => $this->name,
       'assignee' => $this->assigneeUid,
       'points' => $this->points,
-      'due' => $this->getDue(),
+      'due' => $this->getDue()->format('c'),
       'repeat' => $this->repeat,
     ];
   }

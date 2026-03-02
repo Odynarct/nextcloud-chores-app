@@ -49,7 +49,7 @@ class MemberMapper extends QBMapper {
        ->set('points',
          $qb->func()->add('points', $qb->createNamedParameter($points))
        )
-       ->execute();
+       ->executeStatement();
     assert(is_int($affectedRows));
     if ($affectedRows != 1) {
       throw new \Exception("could not add points to user");
@@ -66,7 +66,7 @@ class MemberMapper extends QBMapper {
            "member_user_id" => $qb->createNamedParameter($userId),
            "points" => $qb->createNamedParameter(0),
          ])
-         ->execute();
+         ->executeStatement();
     assert(is_int($affectedRows));
     if ($affectedRows != 1) {
       throw new \Exception("could not add user to team");

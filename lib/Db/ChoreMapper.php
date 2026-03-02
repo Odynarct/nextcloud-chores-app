@@ -70,7 +70,7 @@ class ChoreMapper extends QBMapper {
        ->set('due', $qb->func()->greatest('due',
          $qb->createNamedParameter($due)
        ))
-       ->execute();
+       ->executeStatement();
   }
 
 }

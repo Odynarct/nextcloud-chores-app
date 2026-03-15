@@ -99,12 +99,13 @@
 
 <script>
 
-import NcActions from '@nextcloud/vue/dist/Components/NcActions';
-import NcActionButton from '@nextcloud/vue/dist/Components/NcActionButton';
-import NcActionRouter from '@nextcloud/vue/dist/Components/NcActionRouter';
-import NcModal from '@nextcloud/vue/dist/Components/NcModal';
-import NcUserBubble from '@nextcloud/vue/dist/Components/NcUserBubble';
+import NcActions from '@nextcloud/vue/components/NcActions';
+import NcActionButton from '@nextcloud/vue/components/NcActionButton';
+import NcActionRouter from '@nextcloud/vue/components/NcActionRouter';
+import NcModal from '@nextcloud/vue/components/NcModal';
+import NcUserBubble from '@nextcloud/vue/components/NcUserBubble';
 import { calcDue, daysUntilDueDate } from '../logic';
+import { globalStore } from '../store';
 
 export default {
   name: 'Dashboard',
@@ -120,7 +121,7 @@ export default {
   },
   data() {
     return {
-      store: this.$root.$data.globalStore,
+      store: globalStore,
       now: new Date(),
       modalConfirmDelete: undefined,
       modalConfirmTaskDone: undefined,

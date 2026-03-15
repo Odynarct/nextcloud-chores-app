@@ -1,7 +1,4 @@
-import Vue from 'vue'
-import VueRouter from 'vue-router'
-
-Vue.use(VueRouter);
+import { createMemoryHistory, createRouter } from 'vue-router'
 
 //const Dashboard = () => import('./views/Dashboard.vue');
 import Dashboard from './views/Dashboard.vue';
@@ -26,7 +23,6 @@ function dashboard(mode) {
       children: [
         {
           path: 'chore/:choreId',
-          name: 'chore.details',
           components: {
             sidebar: ChoreDetailsSidebar,
           },
@@ -43,7 +39,8 @@ function dashboard(mode) {
     };
 }
 
-export default new VueRouter({
+export const router = createRouter({
+  history: createMemoryHistory(),
   routes: [
     {
       path: '/',

@@ -1,6 +1,7 @@
 import { getCurrentUser } from '@nextcloud/auth';
 import { generateUrl } from '@nextcloud/router';
 import { v4 as uuid } from '@lukeed/uuid';
+import { reactive } from 'vue';
 
 const API_BASE = '/apps/chores/api/v1.0';
 
@@ -28,7 +29,7 @@ function delete_(url) {
   return send(url, undefined, 'DELETE');
 }
 
-export default {
+export const globalStore = reactive({
   chores: [],
   team: {
     id: null,
@@ -174,4 +175,4 @@ export default {
         this.team = data;
       });
   },
-};
+});

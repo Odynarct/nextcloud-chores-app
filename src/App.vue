@@ -3,20 +3,20 @@
     <NcAppNavigation v-if="store.haveTeamInfo && userHasTeam">
       <template #list>
         <NcAppNavigationNew text="Add new Chore" button-class="icon-add" @click="addNewChore" />
-        <NcAppNavigationItem :title="`Team - ${store.team.name}`" :pinned="false"
+        <NcAppNavigationItem :name="`Team - ${store.team.name}`" :pinned="false"
         icon="icon-contacts-dark" :open="false" :allow-collapse="true"
         to="/" />
-        <NcAppNavigationItem title="All Chores" :pinned="false"
+        <NcAppNavigationItem name="All Chores" :pinned="false"
         icon="icon-menu" :open="false" :allow-collapse="true"
         to="/all" />
-        <NcAppNavigationItem title="Overdue" :pinned="false"
+        <NcAppNavigationItem name="Overdue" :pinned="false"
         icon="icon-error" :open="false" :allow-collapse="true"
         to="/overdue" >
-          <NcCounterBubble slot="counter" :highlighted="true" v-show="overdueChoresCount > 0">
-            {{overdueChoresCount}}
-          </NcCounterBubble>
+          <template #counter>
+            <NcCounterBubble  :highlighted="true" v-show="overdueChoresCount > 0" :count="overdueChoresCount" />
+          </template>
         </NcAppNavigationItem>
-        <NcAppNavigationItem title="Upcoming" :pinned="false"
+        <NcAppNavigationItem name="Upcoming" :pinned="false"
         icon="icon-calendar-dark" :open="false" :allow-collapse="true"
         to="/upcoming" />
       </template>
@@ -30,10 +30,10 @@
     <NcAppNavigation v-if="store.haveTeamInfo && !userHasTeam">
       <template #list>
         <NcAppNavigationNew text="Create new team" button-class="icon-add" />
-        <NcAppNavigationItem title="Invitations" class="active">
-          <NcCounterBubble slot="counter" :highlighted="false">
-            {{store.invites.length}}
-          </NcCounterBubble>
+        <NcAppNavigationItem name="Invitations" class="active">
+          <template #counter>
+            <NcCounterBubble :highlighted="false" :count="store.invites.length" />
+          </template>
         </NcAppNavigationItem>
       </template>
     </NcAppNavigation>
@@ -94,13 +94,14 @@
 </template>
 
 <script>
-import NcContent from '@nextcloud/vue/dist/Components/NcContent';
-import NcAppContent from '@nextcloud/vue/dist/Components/NcAppContent';
-import NcAppNavigation from '@nextcloud/vue/dist/Components/NcAppNavigation';
-import NcAppNavigationItem from '@nextcloud/vue/dist/Components/NcAppNavigationItem';
-import NcAppNavigationNew from '@nextcloud/vue/dist/Components/NcAppNavigationNew';
-import NcCounterBubble from '@nextcloud/vue/dist/Components/NcCounterBubble';
+import NcContent from '@nextcloud/vue/components/NcContent';
+import NcAppContent from '@nextcloud/vue/components/NcAppContent';
+import NcAppNavigation from '@nextcloud/vue/components/NcAppNavigation';
+import NcAppNavigationItem from '@nextcloud/vue/components/NcAppNavigationItem';
+import NcAppNavigationNew from '@nextcloud/vue/components/NcAppNavigationNew';
+import NcCounterBubble from '@nextcloud/vue/components/NcCounterBubble';
 import { isOverdue } from './logic';
+import { globalStore } from './store';
 
 export default {
   name: 'App',
@@ -114,7 +115,7 @@ export default {
   },
   data() {
     return {
-      store: this.$root.$data.globalStore,
+      store: globalStore,
       newTeamName: "",
       now: new Date(),
     }

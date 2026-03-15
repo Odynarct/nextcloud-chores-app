@@ -58,7 +58,8 @@
 
 <script>
 
-import NcUserBubble from '@nextcloud/vue/dist/Components/NcUserBubble';
+import NcUserBubble from '@nextcloud/vue/components/NcUserBubble';
+import { globalStore } from '../store';
 
 export default {
   name: 'TeamOverview',
@@ -67,7 +68,7 @@ export default {
   },
   data() {
     return {
-      store: this.$root.$data.globalStore,
+      store: globalStore,
       inviteUsername: "",
     }
   },

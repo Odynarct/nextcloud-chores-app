@@ -1,8 +1,8 @@
 <template>
 <div class="chore-details" v-if="editChore">
 <NcAppSidebar
-  :title.sync="editChore.name"
-  :title-editable="true"
+  v-model:name="editChore.name"
+  :name-editable="true"
   @close="closeSideBar()"
   >
 <div class="sidebar-details-content">
@@ -111,8 +111,10 @@ edit: {{ JSON.stringify(editChore, null, 2) }}
 
 <script>
 
-import NcAppSidebar from '@nextcloud/vue/dist/Components/NcAppSidebar';
-import NcDatetimePicker from '@nextcloud/vue/dist/Components/NcDatetimePicker';
+import NcAppSidebar from '@nextcloud/vue/components/NcAppSidebar';
+import NcDatetimePicker from '@nextcloud/vue/components/NcDateTimePicker';
+
+import { globalStore } from '../store';
 
 const WEEKDAY_NAMES = [
   'Sunday',
@@ -162,7 +164,7 @@ export default {
   data() {
     return {
       debug: false,
-      store: this.$root.$data.globalStore,
+      store: globalStore,
       editChore: {
         id: null,
         name: '',

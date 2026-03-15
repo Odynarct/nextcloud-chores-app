@@ -1,16 +1,8 @@
-import Vue from 'vue'
+import { createApp } from 'vue'
 
 import App from './App.vue'
-import router from './router'
-import globalStore from './store'
+import { router } from './router'
 
-Vue.config.productionTip = false
-
-new Vue({
-  render: h => h(App),
-  data: function() {
-    return {globalStore}
-  },
-  el: '#content',
-  router,
-})
+const app = createApp(App);
+app.use(router);
+app.mount('#content');

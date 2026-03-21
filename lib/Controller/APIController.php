@@ -284,16 +284,7 @@ class APIController extends Controller {
   public function getTeam() {
     try {
       $team = $this->teamMapper->find($this->userId);
-      $members = $this->memberMapper->findByTeam($team->id);
-      foreach ($members as $member) {
-        $user = $this->userManager->get($member->getMemberUserId());
-        if ($user !== null) {
-          $member->setDisplayName($user->getDisplayName());
-        }
-      }
-      $team->setMembers($members);
-      $team->setInvites($this->inviteMapper->findByTeam($team->id));
-      return new DataResponse($team, Http::STATUS_OK);
+      return new DataResponse($this->getTeamDetails($team->id), Http::STATUS_OK);
     } catch (DoesNotExistException $e) {
       if ($this->request->getParam("no_content") == "404") {
         return new DataResponse([], Http::STATUS_NOT_FOUND);
@@ -301,6 +292,20 @@ class APIController extends Controller {
         return new DataResponse([], Http::STATUS_NO_CONTENT);
       }
     }
+  }
+
+  private function getTeamDetails(int $teamId) {
+    $team = $this->checkAccess($this->userId, $teamId);
+    $members = $this->memberMapper->findByTeam($team->id);
+    foreach ($members as $member) {
+      $user = $this->userManager->get($member->getMemberUserId());
+      if ($user !== null) {
+        $member->setDisplayName($user->getDisplayName());
+      }
+    }
+    $team->setMembers($members);
+    $team->setInvites($this->inviteMapper->findByTeam($team->id));
+    return $team;
   }
 
   /**

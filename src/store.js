@@ -133,18 +133,23 @@ export const globalStore = reactive({
     return get('/team')
       .then(async(response) => {
         if (response.status === 200) {
-          this.team = await response.json();
-          this.team.membersNameMap = {};
-          this.team.members.forEach(m => {
-            this.team.membersNameMap[m.member] = m.displayName;
-          });
-          this.haveTeamInfo = true;
+          const team = await response.json();
+          this.updateTeamData(team);
         } else if (response.status === 204){
           this.team = null;
           this.haveTeamInfo = true;
           this.getOwnInvitations();
         }
       });
+  },
+
+  updateTeamData: function(team) {
+    team.membersNameMap = {};
+    team.members.forEach(m => {
+      team.membersNameMap[m.member] = m.displayName;
+    });
+    this.team = team;
+    this.haveTeamInfo = true;
   },
 
   mapUserName: function(username) {
@@ -183,7 +188,7 @@ export const globalStore = reactive({
     return post('/account/invites/accept', invitation)
       .then(response => response.json())
       .then(data => {
-        this.team = data;
+        this.updateTeamData(data);
       });
   },
   removeUserFromTeam: function(teamId, userId) {

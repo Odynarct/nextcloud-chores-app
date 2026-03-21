@@ -40,6 +40,9 @@ export const globalStore = reactive({
   invites: [],
   haveTeamInfo: false,
   loadChoresData: async function() {
+    if (this.team === null || this.team.id === null) {
+      return;
+    }
     return get(`/team/${this.team.id}/chores`)
       .then(response => {
         return response.json();

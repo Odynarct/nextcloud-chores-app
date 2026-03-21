@@ -82,7 +82,7 @@ appstore:
 	rm -rf $(appstore_build_directory)
 	mkdir -p $(appstore_build_directory)/$(app_name)
 	mkdir -p $(appstore_build_directory)/$(app_name)/css
-	cp -av dist/css/app.css $(appstore_build_directory)/$(app_name)/css
+	cp -av dist/css/{app,chunk-vendors}.css $(appstore_build_directory)/$(app_name)/css
 	mkdir -p $(appstore_build_directory)/$(app_name)/img
 	cp -av img/app.svg $(appstore_build_directory)/$(app_name)/img
 	mkdir -p $(appstore_build_directory)/$(app_name)/js

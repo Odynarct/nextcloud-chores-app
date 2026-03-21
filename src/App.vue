@@ -71,7 +71,7 @@
           <form>
             <input class="no-close" type="text" placeholder="Team name"
             v-model="newTeamName" required />
-            <input type="submit" class="icon-confirm" value=" "
+            <input type="button" class="icon-confirm" value=" "
             @click="createTeam" />
           </form>
         </div>

@@ -133,7 +133,7 @@ export default {
   },
   computed: {
     chores() {
-      return this.filter(this.store.chores, this.mode);
+      return this.filter(this.store.chores || [], this.mode);
     },
   },
   methods: {

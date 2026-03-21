@@ -30,7 +30,7 @@ function delete_(url) {
 }
 
 export const globalStore = reactive({
-  chores: [],
+  chores: null,
   team: {
     id: null,
     name: 'unknown',
@@ -157,8 +157,12 @@ export const globalStore = reactive({
     return displayName || username;
   },
 
+  haveChoresData: function() {
+    return this.chores !== null;
+  },
+
   choreById: function(choreId) {
-    return this.chores.find(chore => chore.id === choreId);
+    return this.chores?.find(chore => chore.id === choreId);
   },
 
   createUserInvitation: function(userId) {

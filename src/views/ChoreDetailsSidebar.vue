@@ -179,15 +179,7 @@ export default {
     return {
       debug: false,
       store: globalStore,
-      editChore: {
-        id: null,
-        name: '',
-        isRepeating: false,
-        schedule: "s:0:-",
-        due: new Date(),
-        isConstrained: false,
-        points: 1,
-      },
+      editChore: null,
     }
   },
   mounted() {
@@ -198,6 +190,9 @@ export default {
       if (this.editChore && this.chore && this.editChore.id === this.chore.id) {
         return
       }
+      if (!this.chore) {
+        return;
+      }
       const clone = JSON.parse(JSON.stringify(this.chore));
       clone.isRepeating = !this.chore.repeat.match(/^s:/);
       clone.isConstrained = !this.chore.repeat.match(/:-$/);
@@ -206,6 +201,7 @@ export default {
       } else {
         clone.schedule = 'd:1';
       }
+      this.editChore ||= {};
       Object.assign(this.editChore, clone);
     },
     async save() {
@@ -240,10 +236,10 @@ export default {
         };
       }
       const chore = this.store.choreById(Number(this.$props.choreId));
-      if (chore === undefined) {
+      if (chore === undefined && this.store.haveChoresData()) {
         this.closeSideBar();
       }
-      return chore || {repeat:'s:1:-', due: new Date(), id:-1};
+      return chore;
     },
     due: {
       get() {
@@ -265,6 +261,7 @@ export default {
       return this.editChore.schedule + ':' + constraint;
     },
     modified: function() {
+      if (!this.chore) return false;
       return (this.chore.name !== this.editChore.name)
       || (this.chore.assignee !== this.editChore.assignee)
       || (this.chore.due !== this.editChore.due)
@@ -314,13 +311,13 @@ export default {
       },
     },
     validAssignees: function() {
-      return this.store.team.members.map((m) => ({
+      return this.store.team?.members?.map((m) => ({
         id: m.member,
         displayName: m.displayName,
         isNoUser: false,
         subname: m.member,
         user: m.member,
-      }));
+      })) || [];
     },
   },
 }

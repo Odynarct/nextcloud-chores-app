@@ -1,4 +1,4 @@
-import { createMemoryHistory, createRouter } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 
 //const Dashboard = () => import('./views/Dashboard.vue');
 import Dashboard from './views/Dashboard.vue';
@@ -40,7 +40,7 @@ function dashboard(mode) {
 }
 
 export const router = createRouter({
-  history: createMemoryHistory(),
+  history: createWebHashHistory(),
   routes: [
     {
       path: '/',

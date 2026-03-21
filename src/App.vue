@@ -147,7 +147,7 @@ export default {
       return this.store.team !== null;
     },
     overdueChoresCount() {
-      return this.store.chores.filter(c => isOverdue(c, this.now)).length;
+      return this.store.chores?.filter(c => isOverdue(c, this.now)).length || 0;
     },
   },
 }

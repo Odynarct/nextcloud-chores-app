@@ -19,6 +19,12 @@
              class="icon-close remove-member"
              @click="removeUser(member.member)" ></a>
         </template>
+        <template #name v-if="member.member === store.team.owner">
+          <span href="#"
+             title="Owner"
+             class="icon-user-admin remove-member"
+></span>
+        </template>
       </NcUserBubble>
       </td>
     </tr>

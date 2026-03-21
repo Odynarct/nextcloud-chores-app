@@ -6,19 +6,21 @@
         <NcAppNavigationItem :name="`Team - ${store.team.name}`" :pinned="false"
         icon="icon-contacts-dark" :open="false" :allow-collapse="true"
         to="/" />
-        <NcAppNavigationItem name="All Chores" :pinned="false"
-        icon="icon-menu" :open="false" :allow-collapse="true"
-        to="/all" />
-        <NcAppNavigationItem name="Overdue" :pinned="false"
-        icon="icon-error" :open="false" :allow-collapse="true"
-        to="/overdue" >
-          <template #counter>
-            <NcCounterBubble  :highlighted="true" v-show="overdueChoresCount > 0" :count="overdueChoresCount" />
-          </template>
-        </NcAppNavigationItem>
-        <NcAppNavigationItem name="Upcoming" :pinned="false"
-        icon="icon-calendar-dark" :open="false" :allow-collapse="true"
-        to="/upcoming" />
+        <NcAppNavigationList>
+          <NcAppNavigationItem name="All Chores" :pinned="false"
+          icon="icon-menu" :open="false" :allow-collapse="true"
+          to="/all" />
+          <NcAppNavigationItem name="Overdue" :pinned="false"
+          icon="icon-error" :open="false" :allow-collapse="true"
+          to="/overdue" >
+            <template #counter>
+              <NcCounterBubble  :highlighted="true" v-show="overdueChoresCount > 0" :count="overdueChoresCount" />
+            </template>
+          </NcAppNavigationItem>
+          <NcAppNavigationItem name="Upcoming" :pinned="false"
+          icon="icon-calendar-dark" :open="false" :allow-collapse="true"
+          to="/upcoming" />
+        </NcAppNavigationList>
       </template>
     </NcAppNavigation>
     <NcAppContent v-if="store.haveTeamInfo && userHasTeam">
@@ -99,6 +101,7 @@ import NcContent from '@nextcloud/vue/components/NcContent';
 import NcAppContent from '@nextcloud/vue/components/NcAppContent';
 import NcAppNavigation from '@nextcloud/vue/components/NcAppNavigation';
 import NcAppNavigationItem from '@nextcloud/vue/components/NcAppNavigationItem';
+import NcAppNavigationList from '@nextcloud/vue/components/NcAppNavigationList';
 import NcAppNavigationNew from '@nextcloud/vue/components/NcAppNavigationNew';
 import NcCounterBubble from '@nextcloud/vue/components/NcCounterBubble';
 import { isOverdue } from './logic';
@@ -110,6 +113,7 @@ export default {
     NcAppContent,
     NcAppNavigation,
     NcAppNavigationItem,
+    NcAppNavigationList,
     NcAppNavigationNew,
     NcContent,
     NcCounterBubble,

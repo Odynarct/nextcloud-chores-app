@@ -27,6 +27,17 @@
 
 <div class="sidebar-entry">
   <div class="sidebar-entry-label">
+    Assignee
+  </div>
+  <div class="sidebar-entry-field">
+    <NcSelectUsers placeholder="Assign this chore to a user"
+                   :options="validAssignees"
+                   v-model="assignee" />
+  </div>
+</div>
+
+<div class="sidebar-entry">
+  <div class="sidebar-entry-label">
     Due
   </div>
   <div class="sidebar-entry-field">
@@ -111,8 +122,10 @@ edit: {{ JSON.stringify(editChore, null, 2) }}
 
 <script>
 
+import { getCurrentUser } from '@nextcloud/auth';
 import NcAppSidebar from '@nextcloud/vue/components/NcAppSidebar';
 import NcDatetimePicker from '@nextcloud/vue/components/NcDateTimePicker';
+import NcSelectUsers from '@nextcloud/vue/components/NcSelectUsers';
 
 import { globalStore } from '../store';
 
@@ -155,6 +168,7 @@ export default {
   components: {
     NcAppSidebar,
     NcDatetimePicker,
+    NcSelectUsers,
   },
   watch: {
     chore() {
@@ -197,6 +211,7 @@ export default {
     async save() {
       const updatedChore = {
         id: this.editChore.id,
+        assignee: this.editChore.assignee,
         name: this.editChore.name,
         due: this.editChore.due,
         points: this.editChore.points,
@@ -217,7 +232,7 @@ export default {
       if (this.$props.choreId === 'new') {
         return {
           id: -1,
-          assignee: '',
+          assignee: getCurrentUser().uid,
           name: 'New Chore Name',
           due: new Date(),
           points: 1,
@@ -251,6 +266,7 @@ export default {
     },
     modified: function() {
       return (this.chore.name !== this.editChore.name)
+      || (this.chore.assignee !== this.editChore.assignee)
       || (this.chore.due !== this.editChore.due)
       || (this.chore.points !== this.editChore.points)
       || (this.chore.repeat !== this.repeatScheduleText)
@@ -282,6 +298,29 @@ export default {
         return this.due.getDate();
       }
       return '-';
+    },
+    assignee: {
+      get() {
+        return this.validAssignees.filter((a) =>
+          a.user === this.editChore.assignee
+        );
+      },
+      set(newAssignee) {
+        if (newAssignee !== null) {
+          this.editChore.assignee = newAssignee.user;
+        } else {
+          this.editChore.assignee = getCurrentUser().uid;
+        }
+      },
+    },
+    validAssignees: function() {
+      return this.store.team.members.map((m) => ({
+        id: m.member,
+        displayName: m.displayName,
+        isNoUser: false,
+        subname: m.member,
+        user: m.member,
+      }));
     },
   },
 }

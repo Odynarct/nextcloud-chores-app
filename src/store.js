@@ -161,6 +161,14 @@ export const globalStore = reactive({
       });
   },
 
+  canUserBeInvited: function(userId) {
+    if (this.team.membersNameMap[userId]) return false;
+    if (this.team.invites.find((invite) => (invite.userId === userId))) {
+      return false;
+    }
+    return true;
+  },
+
   getOwnInvitations: function() {
     return get('/account/invites')
       .then(response => response.json())

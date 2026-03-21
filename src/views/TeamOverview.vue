@@ -50,45 +50,81 @@
     </ul>
   </div>
   <div>
-    <form>
-      <input class="no-close"
-             type="text"
-             placeholder="Invite User"
-             v-model="inviteUsername" required />
-      <input type="submit" class="icon-confirm"
-             value=" " @click="inviteUser" />
-    </form>
+    <NcSelectUsers inputLabel="Invite user:"
+                   keep-open
+                   :loading="inviteCandidatesLoading"
+                   placeholder="Select a user to invite"
+                   :options="validInviteCandidates"
+                   @search="updateInviteCandidates"
+                   @update:modelValue="inviteUser" />
   </div>
 </div>
 </template>
 
 <script>
 
+import { generateOcsUrl } from '@nextcloud/router';
 import NcUserBubble from '@nextcloud/vue/components/NcUserBubble';
+import NcSelectUsers from '@nextcloud/vue/components/NcSelectUsers';
 import { globalStore } from '../store';
+
+const SHARE_TYPE_USER = 0;
 
 export default {
   name: 'TeamOverview',
   components: {
     NcUserBubble,
+    NcSelectUsers,
   },
   data() {
     return {
       store: globalStore,
-      inviteUsername: "",
+      inviteCandidates: [],
+      inviteCandidatesLoading: false,
     }
   },
   mounted: async function() {
     this.store.loadTeamData();
   },
+  computed: {
+    validInviteCandidates() {
+      return this.inviteCandidates.filter((c) => this.store.canUserBeInvited(c.user));
+    },
+  },
   methods: {
-    inviteUser() {
-      this.store.createUserInvitation(this.inviteUsername)
-        .then(() => {
-          this.inviteUsername = "";
-        }
-      );
+    inviteUser(user) {
+      this.store.createUserInvitation(user.user);
       return false;
+    },
+    async updateInviteCandidates(searchString) {
+      this.inviteCandidatesLoading = true;
+      // TODO: add debounce:
+      const params = new URLSearchParams({
+        itemType: 'chores_team',
+        search: searchString,
+      });
+      const url = new URL(generateOcsUrl('apps/files_sharing/api/v1/sharees'));
+      url.search = params;
+      const response = await fetch(url, {
+        headers: {
+          'Accept': 'application/json',
+          'OCS-APIRequest': 'true',
+        },
+      });
+      const result = await response.json();
+      const candidates = result.ocs.data.exact.users.concat(
+        result.ocs.data.users,
+      );
+      this.inviteCandidates = candidates
+        .filter((item) => item.value.shareType === SHARE_TYPE_USER)
+        .map((item) => ({
+          id: `${item.value.shareType}-${item.value.shareWith}`,
+          displayName: item.label,
+          isNoUser: false,
+          subname: item.shareWithDisplayNameUnique,
+          user: item.value.shareWith,
+        }));
+      this.inviteCandidatesLoading = false;
     },
     removeUser(username) {
       console.log(`NOT IMPLEMENTED: remove user from team: ${username}`);

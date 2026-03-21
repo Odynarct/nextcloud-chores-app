@@ -118,6 +118,18 @@ export const globalStore = reactive({
       })
     ;
   },
+  loadWorklog: async function() {
+    if (this.team === null || this.team.id === null) {
+      return;
+    }
+    return get(`/team/${this.team.id}/work`)
+      .then(response => {
+        return response.json();
+      })
+      .then(data => {
+        this.worklog = data.worklog;
+      });
+  },
 
   createNewTeam: async function(team) {
     return post('/team', team)

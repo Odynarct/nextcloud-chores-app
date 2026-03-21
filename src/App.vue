@@ -20,6 +20,9 @@
           <NcAppNavigationItem name="Upcoming" :pinned="false"
           icon="icon-calendar-dark" :open="false" :allow-collapse="true"
           to="/upcoming" />
+          <NcAppNavigationItem name="History" :pinned="false"
+          icon="icon-history" :open="false" :allow-collapse="true"
+          to="/history" />
         </NcAppNavigationList>
       </template>
     </NcAppNavigation>

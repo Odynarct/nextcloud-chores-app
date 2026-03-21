@@ -2,6 +2,7 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 
 //const Dashboard = () => import('./views/Dashboard.vue');
 import Dashboard from './views/Dashboard.vue';
+import History from './views/History.vue';
 import TeamOverview from './views/TeamOverview.vue';
 import ChoreDetailsSidebar from './views/ChoreDetailsSidebar.vue';
 
@@ -50,6 +51,15 @@ export const router = createRouter({
       },
       props: true,
       name: 'dashboard',
+    },
+    {
+      path: '/history',
+      components: {
+        default: History,
+        sidebar: Sidebar,
+      },
+      props: true,
+      name: 'history',
     },
     dashboard('all'),
     dashboard('overdue'),

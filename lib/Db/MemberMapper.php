@@ -73,4 +73,22 @@ class MemberMapper extends QBMapper {
     }
   }
 
+  public function removeTeamMember(int $teamId, string $userId) {
+    $qb = $this->db->getQueryBuilder();
+
+    $affectedRows =
+      $qb->delete($this->tableName)
+         ->where(
+           $qb->expr()->eq('team_id', $qb->createNamedParameter($teamId))
+         )
+         ->andWhere(
+           $qb->expr()->eq('member_user_id', $qb->createNamedParameter($userId))
+         )
+         ->executeStatement();
+    assert(is_int($affectedRows));
+    if ($affectedRows != 1) {
+      throw new \Exception("could not remove user from team");
+    }
+  }
+
 }

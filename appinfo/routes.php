@@ -15,6 +15,7 @@ return [
     ['name' => 'API#getTeam', 'url' => '/api/v1.0/team', 'verb' => 'GET'],
     ['name' => 'API#createTeam', 'url' => '/api/v1.0/team', 'verb' => 'POST'],
     ['name' => 'API#inviteUserToTeam', 'url' => '/api/v1.0/team/{teamId}/invites', 'verb' => 'POST'],
+    ['name' => 'API#removeUserFromTeam', 'url' => '/api/v1.0/team/{teamId}/members/{userIdToRemove}', 'verb' => 'DELETE'],
 
     // Account
     ['name' => 'API#getOwnTeam', 'url' => '/api/v1.0/account/team', 'verb' => 'GET'],

@@ -126,8 +126,8 @@ export default {
         }));
       this.inviteCandidatesLoading = false;
     },
-    removeUser(username) {
-      console.log(`NOT IMPLEMENTED: remove user from team: ${username}`);
+    removeUser(userId) {
+      this.store.removeUserFromTeam(this.store.team.id, userId);
       return false;
     },
   },

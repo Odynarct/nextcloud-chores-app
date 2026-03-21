@@ -114,6 +114,33 @@ class APIController extends Controller {
    * @NoAdminRequired
    * @NoCSRFRequired
    */
+  public function removeUserFromTeam(int $teamId, string $userIdToRemove) {
+    $team = $this->checkAccess($this->userId, $teamId);
+
+    if ($userIdToRemove == $team->getOwnerUserId()) {
+      return new DataResponse(["code" => "e005", "message" => "Cannot remove owner from team"], Http::STATUS_BAD_REQUEST);
+    }
+
+    $invite = $this->inviteMapper->findByTeamAndUser($team->id, $userIdToRemove);
+    if ($invite !== null) {
+      try {
+        $this->inviteMapper->delete($invite);
+      } catch (DoesNotExistException $e) {
+        // invitation was accepted or deleted by someone else, ignore
+      }
+    }
+
+    if ($this->memberMapper->teamHasMember($team->id, $userIdToRemove)) {
+      $this->memberMapper->removeTeamMember($team->id, $userIdToRemove);
+    }
+
+    return new DataResponse([], Http::STATUS_NO_CONTENT);
+  }
+
+  /**
+   * @NoAdminRequired
+   * @NoCSRFRequired
+   */
   public function getChores(int $teamId) {
     try {
       $team = $this->checkAccess($this->userId, $teamId);

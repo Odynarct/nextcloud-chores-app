@@ -183,4 +183,12 @@ export const globalStore = reactive({
         this.team = data;
       });
   },
+  removeUserFromTeam: function(teamId, userId) {
+    return delete_(`/team/${this.team.id}/members/${userId}`)
+      .then((res) => {
+        this.loadTeamData();
+        return res;
+      });
+  },
+
 });

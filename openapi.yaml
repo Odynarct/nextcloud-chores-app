@@ -77,6 +77,36 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
 
+  /team/{teamId}/members/{userId}:
+    parameters:
+      - name: teamId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: teamId
+      - name: userId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: userId
+    delete:
+      summary: Remove user from team and delete pending invitations
+      operationId: removeUserFromTeam
+      tags:
+        - team
+        - user
+      responses:
+        204:
+          description: User removed successfully (or was not a member)
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
   /account/team:
     get:
       summary: Get team information for the current user

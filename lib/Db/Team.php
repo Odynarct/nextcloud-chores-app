@@ -17,6 +17,10 @@ class Team extends Entity implements JsonSerializable {
         $this->addType('id', 'integer');
     }
 
+    public function getOwnerUserId(): string {
+      return $this->ownerUserId;
+    }
+
     public function jsonSerialize() {
         return [
             'id' => $this->id,

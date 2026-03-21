@@ -97,7 +97,7 @@ class APIController extends Controller {
     $this->memberMapper->addTeamMember($invite->getTeamId(), $this->userId);
     $this->inviteMapper->delete($invite);
 
-    $team = $this->checkAccess($this->userId, $teamId);
+    $team = $this->getTeamDetails($invite->getTeamId());
 
     return new DataResponse($team, Http::STATUS_OK);
   }

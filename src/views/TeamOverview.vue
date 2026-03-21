@@ -13,7 +13,7 @@
         :user="member.member"
         :displayName="member.displayName"
         >
-        <template #title v-if="member.member !== store.team.owner">
+        <template #name v-if="member.member !== store.team.owner">
           <a href="#"
              title="Remove user"
              class="icon-close remove-member"
@@ -33,7 +33,7 @@
           :user="invitee.userId"
           :displayName="invitee.userId"
           >
-        <template #title>
+        <template #name>
           <a href="#"
              title="Cancel invite"
              class="icon-close remove-member"

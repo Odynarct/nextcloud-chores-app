@@ -66,7 +66,6 @@
       <div class="modal-body">
         Remove user from team "{{ store.team.name }}":
         <NcUserBubble
-          :size="48"
           :user="modalConfirmDelete.member"
           :displayName="modalConfirmDelete.displayName"
           />

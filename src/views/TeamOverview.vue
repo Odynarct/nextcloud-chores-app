@@ -17,7 +17,7 @@
           <a href="#"
              title="Remove user"
              class="icon-close remove-member"
-             @click="removeUser(member.member)" ></a>
+             @click="openConfirmDeleteModal(member)" ></a>
         </template>
         <template #name v-if="member.member === store.team.owner">
           <span href="#"
@@ -43,7 +43,7 @@
           <a href="#"
              title="Cancel invite"
              class="icon-close remove-member"
-             @click="removeUser(invitee.userId)" ></a>
+             @click="openConfirmDeleteModal({member: invitee.userId})" ></a>
         </template>
       </NcUserBubble>
       </li>
@@ -58,12 +58,32 @@
                    @search="updateInviteCandidates"
                    @update:modelValue="inviteUser" />
   </div>
+  <NcModal v-if="modalConfirmDelete" @close="closeConfirmDeleteModal">
+    <div class="modal__content">
+      <div class="modal-title">
+        Confirm removal of user from team
+      </div>
+      <div class="modal-body">
+        Remove user from team "{{ store.team.name }}":
+        <NcUserBubble
+          :size="48"
+          :user="modalConfirmDelete.member"
+          :displayName="modalConfirmDelete.displayName"
+          />
+      </div>
+      <div class="modal-buttons">
+        <button class="" @click="closeConfirmDeleteModal">Cancel</button>
+        <button class="error primary" @click="removeUser(modalConfirmDelete.member)">Remove user from team</button>
+      </div>
+    </div>
+  </NcModal>
 </div>
 </template>
 
 <script>
 
 import { generateOcsUrl } from '@nextcloud/router';
+import NcModal from '@nextcloud/vue/components/NcModal';
 import NcUserBubble from '@nextcloud/vue/components/NcUserBubble';
 import NcSelectUsers from '@nextcloud/vue/components/NcSelectUsers';
 import { globalStore } from '../store';
@@ -73,6 +93,7 @@ const SHARE_TYPE_USER = 0;
 export default {
   name: 'TeamOverview',
   components: {
+    NcModal,
     NcUserBubble,
     NcSelectUsers,
   },
@@ -81,6 +102,7 @@ export default {
       store: globalStore,
       inviteCandidates: [],
       inviteCandidatesLoading: false,
+      modalConfirmDelete: undefined,
     }
   },
   mounted: async function() {
@@ -126,8 +148,15 @@ export default {
         }));
       this.inviteCandidatesLoading = false;
     },
+    openConfirmDeleteModal(user) {
+      this.modalConfirmDelete = user;
+    },
+    closeConfirmDeleteModal() {
+      this.modalConfirmDelete = undefined;
+    },
     removeUser(userId) {
       this.store.removeUserFromTeam(this.store.team.id, userId);
+      this.modalConfirmDelete = undefined;
       return false;
     },
   },
@@ -146,5 +175,20 @@ export default {
 }
 h3 {
   font-weight: bold;
+}
+.modal__content {
+  margin: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-title {
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.modal-buttons {
+  margin-top: 2rem;
+  text-align: right;
 }
 </style>
